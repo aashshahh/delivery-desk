@@ -20,6 +20,27 @@ See `docs/proposal.pdf` for the full plan.
 
 Still to add: articles and retrieval (Apurva), guardrail and pipeline (Aash), evaluation and Streamlit app (Sanat).
 
+## Interface for the pipeline (agreed contract)
+
+`from src.agent import answer`; `answer(history)` where `history` is `[{"role": "user"|"assistant", "content": str}, ...]`, last item from the user.
+It returns a dict:
+
+| Key | Meaning |
+|---|---|
+| `draft` | reply text, before any guardrail |
+| `cited` | article ids of the passages it relied on |
+| `passages` | what `retrieve()` returned: `{"article_id", "text", "score"}` |
+| `condensed` | `{question, role, issue_type, order_id}` |
+| `tool_calls` | `[{name, arguments, output}]`, for the trace log |
+| `usage` | `{requests, input_tokens, output_tokens, total_tokens}` across every model call for this answer |
+| `model` | model name used |
+
+Retrieval must expose `retrieve(question, k=5, audience=None)` returning `[{"article_id", "text", "score"}]`; swap the import in `src/agent.py`.
+Chats over 8 messages are summarized first. Set `DELIVERYDESK_BASE_URL` (e.g. `http://localhost:11434/v1`) and `DELIVERYDESK_MODEL` to run the open model (setup D).
+
+Refund policy: the agent refunds as soon as the policy check says `approve` and the user reported the problem; it only asks first when the customer must pick cash or credit.
+We do not add a separate "are you sure?" turn, so single-turn evaluation questions can finish in one answer.
+
 ## Run
 
 ```
@@ -27,6 +48,7 @@ uv sync
 cp .env.example .env            # then put your OpenAI key in .env
 uv run python scripts/make_orders.py
 uv run pytest
+uv run --env-file .env python scripts/run_agent_cases.py   # 14 edge cases through the real agent (needs the key)
 uv run uvicorn src.order_api:app                                      # terminal 1
 uv run --env-file .env python -m src.agent "Order 9001 came without the garlic knots."   # terminal 2
 ```
