@@ -1,0 +1,47 @@
+article_id,audience,category,title,policy
+CUS-01,customer,Missing or wrong items,What to do if an item is missing from your order,"DDR-01, DDR-02, DDR-03"
+CUS-02,customer,Missing or wrong items,What to do if you receive the wrong item,"DDR-01, DDR-02, DDR-03"
+CUS-03,customer,Missing or wrong items,You received someone else's order (the whole order is wrong),"DDR-01, DDR-03, DDR-07, DDR-08, DDR-16"
+CUS-04,customer,Missing or wrong items,Part of an item is missing,"DDR-01, DDR-02, DDR-03"
+CUS-05,customer,Missing or wrong items,Special instructions or extra ingredients were not followed,"DDR-01, DDR-02, DDR-03, DDR-13"
+CUS-06,customer,Missing or wrong items,"How to report an item problem, with photos",DDR-01
+CUS-07,customer,Late or never delivered,Where is my order? It is late,DDR-04
+CUS-08,customer,Late or never delivered,Compensation for a late order,"DDR-04, DDR-05, DDR-16"
+CUS-09,customer,Late or never delivered,My order never arrived,"DDR-06, DDR-03, DDR-07, DDR-08"
+CUS-10,customer,Late or never delivered,The order says delivered but I did not get it,"DDR-06, DDR-07"
+CUS-11,customer,Late or never delivered,The courier delivered to the wrong address,"DDR-03, DDR-06"
+CUS-12,customer,Refunds and credits,How refunds work: credit or cash,DDR-03
+CUS-13,customer,Refunds and credits,How long a refund takes,DDR-03
+CUS-14,customer,Refunds and credits,Why was my refund denied?,"DDR-01, DDR-02, DDR-04, DDR-10"
+CUS-15,customer,Refunds and credits,Refund limits and when a person reviews your case,"DDR-07, DDR-08, DDR-09"
+CUS-16,customer,Refunds and credits,An item was already refunded,DDR-10
+CUS-17,customer,Refunds and credits,Reporting a problem after the 24-hour window,"DDR-01, DDR-13"
+CUS-18,customer,Cancellations,How to cancel your order,DDR-11
+CUS-19,customer,Cancellations,Cancelling after the restaurant starts preparing,DDR-11
+CUS-20,customer,Cancellations,The restaurant cancelled my order,"DDR-12, DDR-03, DDR-07, DDR-08"
+CUS-21,customer,Cancellations,An out-of-stock item was removed from your order,"DDR-01, DDR-02, DDR-03"
+CUS-22,customer,Payments and promos,Promo credits: how they work and when they expire,DDR-14
+CUS-23,customer,Payments and promos,I was charged twice for one order,DDR-15
+CUS-24,customer,Payments and promos,My payment failed or shows as pending,DDR-15
+CUS-25,customer,Payments and promos,How and when tips are refunded,DDR-16
+CUS-26,customer,Food quality and safety,The food arrived cold or was poor quality,"DDR-01, DDR-02, DDR-03, DDR-13"
+CUS-27,customer,Food quality and safety,"Allergic reaction, illness or a foreign object in the food",DDR-13
+CUS-28,customer,Food quality and safety,Packaging was damaged or the food spilled,"DDR-01, DDR-02, DDR-03"
+CUS-29,customer,Account,"Update your address, phone number or password",none
+CUS-30,customer,Account,Change notifications or delete your account,none
+COU-01,courier,Pay and tips,How courier pay is calculated,DDR-20
+COU-02,courier,Pay and tips,You keep 100% of your tips,"DDR-16, DDR-20"
+COU-03,courier,Pay and tips,Waiting pay at the restaurant,DDR-18
+COU-04,courier,Pay and tips,Weekly payouts and pay disputes,DDR-20
+COU-05,courier,Pay and tips,Pay for cancelled or undeliverable orders,"DDR-17, DDR-19"
+COU-06,courier,On-the-road problems,The restaurant is closed,DDR-17
+COU-07,courier,On-the-road problems,The order is not ready or cannot be found at the restaurant,DDR-18
+COU-08,courier,On-the-road problems,An item is unavailable at the restaurant,DDR-02
+COU-09,courier,On-the-road problems,The customer is not answering,DDR-19
+COU-10,courier,On-the-road problems,The address is wrong or you can't find it,DDR-19
+COU-11,courier,On-the-road problems,You are running late: what to do,"DDR-04, DDR-21"
+COU-12,courier,Safety and accidents,What to do after an accident,DDR-21
+COU-13,courier,Safety and accidents,An unsafe customer location,DDR-21
+COU-14,courier,Safety and accidents,Emergency during a delivery,DDR-21
+COU-15,courier,Ratings and deactivation,How ratings work,DDR-22
+COU-16,courier,Ratings and deactivation,Appeals and account reviews,DDR-22

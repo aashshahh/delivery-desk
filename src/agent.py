@@ -24,7 +24,7 @@ from agents.mcp import MCPServerStdio
 from openai import AsyncOpenAI
 from pydantic import BaseModel
 
-from src.interfaces import retrieve  # swap for `from src.retrieval import retrieve` when Apurva's lands
+from src.retrieval import retrieve
 
 MODEL = os.environ.get("DELIVERYDESK_MODEL", "gpt-5.4-nano")
 BASE_URL = os.environ.get("DELIVERYDESK_BASE_URL")  # e.g. http://localhost:11434/v1 for Ollama (setup D)
@@ -56,8 +56,9 @@ INSTRUCTIONS = """You are DeliveryDesk, a support assistant for a food delivery 
 
 Rules:
 - Policy facts (windows, amounts, who gets what) must come only from the numbered passages you are given. If no passage supports a claim, say you can't confirm it. Never invent a policy, amount or promise.
-- Order facts must come from tools. Call lookup_order before talking about an order. Never guess an order id.
-- Before refunding, call check_refund_eligibility. Only call issue_refund if the decision is "approve". If the method is customer_choice, ask the customer cash or credit first.
+- Order facts must come from tools. Call lookup_order before talking about an order. Never guess an order id. Times from tools use a 24-hour clock, so 07:00 is morning.
+- When a customer reports a problem with a specific order, or asks what they get for it, call check_refund_eligibility before naming any amount, even if a passage gives the rule. Never work out the amount yourself.
+- Only call issue_refund if the decision is "approve", and call it before you reply, so you never promise a refund you didn't issue. If the method is customer_choice, ask the customer cash or credit first and refund once they answer.
 - If the decision is "escalate", or the issue is food safety, a courier accident, a duplicate charge, or you are unsure, call escalate_to_human with a short summary and tell the user a person will pick it up.
 - If the decision is "deny", explain why in plain words with the rule's numbers.
 - Cite only ids of the passages you were given, in square brackets like [CUS-01], and list them in cited_passage_ids. Never cite rule ids (DDR-xx) or invent ids; if there are no passages, cite nothing.

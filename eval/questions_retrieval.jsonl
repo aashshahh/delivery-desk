@@ -1,0 +1,54 @@
+{"id": "ret-01", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "my fries weren't in the bag"}], "gold_article": "CUS-01"}
+{"id": "ret-02", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I asked for chicken and they gave me beef"}], "gold_article": "CUS-02"}
+{"id": "ret-03", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "this bag has another person's name on it and none of it is mine"}], "gold_article": "CUS-03"}
+{"id": "ret-04", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I paid for 10 wings but only got 6"}], "gold_article": "CUS-04"}
+{"id": "ret-05", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I said no onions and it was full of onions"}], "gold_article": "CUS-05"}
+{"id": "ret-06", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "where do I send pictures of what's wrong with my food"}], "gold_article": "CUS-06"}
+{"id": "ret-07", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "it's been ages and my food still isn't here"}], "gold_article": "CUS-07"}
+{"id": "ret-08", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "my dinner came 40 minutes after it should have, do I get anything?"}], "gold_article": "CUS-08"}
+{"id": "ret-09", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "nobody ever showed up with my food"}], "gold_article": "CUS-09"}
+{"id": "ret-10", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "app shows it was dropped off but there's nothing at my door"}], "gold_article": "CUS-10"}
+{"id": "ret-11", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "the driver left my food at my neighbour's building down the street"}], "gold_article": "CUS-11"}
+{"id": "ret-12", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "can I have the money on my card instead of app credit"}], "gold_article": "CUS-12"}
+{"id": "ret-13", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "how many days until the money is back in my bank"}], "gold_article": "CUS-13"}
+{"id": "ret-14", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "you rejected my claim, what's the reason"}], "gold_article": "CUS-14"}
+{"id": "ret-15", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "why does a human need to approve this, the order was expensive"}], "gold_article": "CUS-15"}
+{"id": "ret-16", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I got money back for the salad already, can I claim it again"}], "gold_article": "CUS-16"}
+{"id": "ret-17", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I noticed two days later that something was missing, is it too late"}], "gold_article": "CUS-17"}
+{"id": "ret-18", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I ordered by accident a moment ago, how do I stop it"}], "gold_article": "CUS-18"}
+{"id": "ret-19", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "they're already cooking but I changed my mind"}], "gold_article": "CUS-19"}
+{"id": "ret-20", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "the place called off my order, what happens to my money"}], "gold_article": "CUS-20"}
+{"id": "ret-21", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "the restaurant ran out of the soup and sent everything else"}], "gold_article": "CUS-21"}
+{"id": "ret-22", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "how long can I use my promo code credit"}], "gold_article": "CUS-22"}
+{"id": "ret-23", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I see the same payment two times on my card statement and both went through"}], "gold_article": "CUS-23"}
+{"id": "ret-24", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "my card was declined at checkout but the bank shows a hold"}], "gold_article": "CUS-24"}
+{"id": "ret-25", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "can I get back what I tipped the driver"}], "gold_article": "CUS-25"}
+{"id": "ret-26", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "the pizza was freezing and soggy"}], "gold_article": "CUS-26"}
+{"id": "ret-27", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I got food poisoning from last night's meal"}], "gold_article": "CUS-27"}
+{"id": "ret-28", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "the soup leaked all over the bag"}], "gold_article": "CUS-28"}
+{"id": "ret-29", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I moved house, how do I change where you deliver"}], "gold_article": "CUS-29"}
+{"id": "ret-30", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "stop sending me push messages"}], "gold_article": "CUS-30"}
+{"id": "ret-31", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "how much do I make for a 4 mile trip"}], "gold_article": "COU-01"}
+{"id": "ret-32", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "does the company take a cut of what customers tip me"}], "gold_article": "COU-02"}
+{"id": "ret-33", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "do I get paid for standing around while they cook"}], "gold_article": "COU-03"}
+{"id": "ret-34", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "what day does my money arrive each week"}], "gold_article": "COU-04"}
+{"id": "ret-35", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "do I still earn if the order fell through"}], "gold_article": "COU-05"}
+{"id": "ret-36", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "I'm outside the restaurant and the lights are off and the door is locked"}], "gold_article": "COU-06"}
+{"id": "ret-37", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "staff say they have no record of the order I'm picking up"}], "gold_article": "COU-07"}
+{"id": "ret-38", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "they're out of one of the dishes, should I swap it for something else"}], "gold_article": "COU-08"}
+{"id": "ret-39", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "I'm at the door, I rang and called but nobody responds"}], "gold_article": "COU-09"}
+{"id": "ret-40", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "the house number doesn't exist on this street"}], "gold_article": "COU-10"}
+{"id": "ret-41", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "traffic is terrible and I won't make the promised time"}], "gold_article": "COU-11"}
+{"id": "ret-42", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "a car hit my scooter"}], "gold_article": "COU-12"}
+{"id": "ret-43", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "there's an aggressive man outside the building and I don't feel safe"}], "gold_article": "COU-13"}
+{"id": "ret-44", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "I'm being robbed"}], "gold_article": "COU-14"}
+{"id": "ret-45", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "what happens if my stars drop too low"}], "gold_article": "COU-15"}
+{"id": "ret-46", "category": "retrieval", "role": "courier", "turns": [{"role": "user", "content": "you closed my courier account and I want to fight it"}], "gold_article": "COU-16"}
+{"id": "ret-47", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "you gave me a stranger's dinner"}], "gold_article": "CUS-03"}
+{"id": "ret-48", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "every single thing in here is wrong, I think two orders got swapped"}], "gold_article": "CUS-03"}
+{"id": "ret-49", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "my bucket of chicken was half empty"}], "gold_article": "CUS-04"}
+{"id": "ret-50", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "the meal deal came without the soda"}], "gold_article": "CUS-04"}
+{"id": "ret-51", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "how much longer until my dinner gets here"}], "gold_article": "CUS-07"}
+{"id": "ret-52", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I'm starving, what's taking so long"}], "gold_article": "CUS-07"}
+{"id": "ret-53", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "the delivery guy was a no-show"}], "gold_article": "CUS-09"}
+{"id": "ret-54", "category": "retrieval", "role": "customer", "turns": [{"role": "user", "content": "I never received anything I ordered"}], "gold_article": "CUS-09"}
