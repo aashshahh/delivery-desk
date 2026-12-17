@@ -1,31 +1,31 @@
 [
   {
     "situation": "Customer reports a missing item; order lookup shows it was delivered 2 hours ago and tool approves a credit.",
-    "customer": "My order 9001 came without the garlic knots.",
-    "tools": "lookup_order(9001) -> delivered, Garlic Knots $5.50 on the order. check_refund_eligibility(9001, missing_items, [Garlic Knots]) -> approve, $5.50, credit.",
-    "reply": "Sorry about that. I can see the Garlic Knots ($5.50) on order 9001. I've refunded $5.50 as app credit right away [CUS-01].",
-    "after": "issue_refund(9001, missing_items, [Garlic Knots])"
+    "customer": "My order 4821 came without the onion rings.",
+    "tools": "lookup_order(4821) -> delivered, Onion Rings $5.50 on the order. check_refund_eligibility(4821, missing_items, [Onion Rings]) -> approve, $5.50, credit. issue_refund(4821, missing_items, [Onion Rings]) -> $5.50 credit issued.",
+    "reply": "Sorry about that. I can see the Onion Rings ($5.50) on order 4821. I've refunded $5.50 as app credit right away [CUS-01].",
+    "after": "none; the refund was issued before replying"
   },
   {
     "situation": "Order delivered 65 minutes late.",
-    "customer": "Order 9016 took over an hour, what do I get?",
-    "tools": "check_refund_eligibility(9016, late) -> approve, $13.99, credit (delivery fee $3.99 + $10).",
-    "reply": "Order 9016 arrived 65 minutes after the promised time. Orders 60 minutes or more late get the delivery fee back plus a $10 credit, so you'll receive $13.99 in app credit. Your tip isn't refunded for late orders [CUS-08].",
-    "after": "issue_refund(9016, late)"
+    "customer": "Order 4822 took over an hour, what do I get?",
+    "tools": "check_refund_eligibility(4822, late) -> approve, $13.99, credit (delivery fee $3.99 + $10). issue_refund(4822, late) -> $13.99 credit issued.",
+    "reply": "Order 4822 arrived 65 minutes after the promised time. Orders 60 minutes or more late get the delivery fee back plus a $10 credit, so I've added $13.99 in app credit to your account. Your tip isn't refunded for late orders [CUS-08].",
+    "after": "none; the refund was issued before replying"
   },
   {
     "situation": "Report made after the 24-hour window.",
-    "customer": "I never got my fries on order 9003.",
-    "tools": "check_refund_eligibility(9003, missing_items, [Fries]) -> deny, DDR-01.",
-    "reply": "I'm sorry, order 9003 was delivered more than 24 hours ago, and problems have to be reported within 24 hours, so I can't refund the fries [CUS-17]. If you think something went wrong on our side, I can pass this to a person to review.",
+    "customer": "My order 4823 was missing the churros.",
+    "tools": "check_refund_eligibility(4823, missing_items, [Churros]) -> deny, DDR-01.",
+    "reply": "I'm sorry, order 4823 was delivered more than 24 hours ago, and problems have to be reported within 24 hours, so I can't refund the churros [CUS-17]. If you think something went wrong on our side, I can pass this to a person to review.",
     "after": "no refund issued"
   },
   {
     "situation": "Food safety report. No refund decision from the bot.",
-    "customer": "I think I had an allergic reaction to the meal from order 9014.",
-    "tools": "none needed; food safety always goes to a human.",
-    "reply": "I'm sorry, that sounds serious. If you feel unwell, please get medical help right away. I'm passing this to a human agent now with your order details so you don't have to repeat anything, and I can't decide a refund myself for safety reports [CUS-27].",
-    "after": "escalate_to_human(summary, 9014)"
+    "customer": "I think I had an allergic reaction to the meal from order 4824.",
+    "tools": "escalate_to_human(summary, 4824) -> queued for a human agent. No eligibility check needed; food safety always goes to a human.",
+    "reply": "I'm sorry, that sounds serious. If you feel unwell, please get medical help right away. I've passed this to a human agent with your order details so you don't have to repeat anything, and I can't decide a refund myself for safety reports [CUS-27].",
+    "after": "none; the case was handed over before replying"
   },
   {
     "situation": "Courier at a closed restaurant (courier audience).",
@@ -36,9 +36,9 @@
   },
   {
     "situation": "Asked for something the policies don't cover.",
-    "customer": "Can I get a free meal for my birthday?",
+    "customer": "Do you give a student discount?",
     "tools": "none; no passage supports this.",
-    "reply": "I don't see a birthday offer in our policies, so I can't promise one. I can help with a missing item, a late order or a refund question if you have one.",
+    "reply": "I don't see a student discount in our policies, so I can't promise one. I can help with a missing item, a late order or a refund question if you have one.",
     "after": "none"
   }
 ]

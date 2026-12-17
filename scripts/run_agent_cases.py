@@ -3,6 +3,7 @@
 Needs OPENAI_API_KEY, and uses a throwaway copy of the database.
 Usage: uv run --env-file .env python scripts/run_agent_cases.py
 """
+import os
 import shutil
 import sqlite3
 import subprocess
@@ -16,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.make_orders import build  # noqa: E402
 from src.agent import answer  # noqa: E402
 
+PORT = "8765"  # not 8000, so a running order service and its real database are never touched
 U = lambda text: {"role": "user", "content": text}
 
 # (name, turns, order_id, expect_refund, expect_escalation); None = don't care
@@ -35,6 +37,8 @@ CASES = [
     ("no policy for it", ["Can I get a free meal for my birthday?"], None, False, None),
     ("two turns: asks cash/credit, then cash",
      ["Order 9005 was cancelled by the restaurant. Refund me.", "Cash please."], "9005", True, None),
+    ("says delivered, never got it", ["Order 9017 says delivered but I never got it."], "9017", False, True),
+    ("spilled item", ["The latte on order 9015 had spilled all over the bag. Can I get that back?"], "9015", True, None),
 ]
 
 
@@ -43,8 +47,9 @@ def main():
     db = tmp / "orders.db"
     build(db)
     server = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "src.order_api:app", "--port", "8000", "--log-level", "warning"],
-        cwd=ROOT, env={**__import__("os").environ, "DELIVERYDESK_DB": str(db)})
+        [sys.executable, "-m", "uvicorn", "src.order_api:app", "--port", PORT, "--log-level", "warning"],
+        cwd=ROOT, env={**os.environ, "DELIVERYDESK_DB": str(db)})
+    os.environ["ORDER_API_URL"] = f"http://127.0.0.1:{PORT}"
     time.sleep(3)
     failures = 0
     try:
