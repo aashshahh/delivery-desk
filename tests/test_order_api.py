@@ -1,8 +1,16 @@
+import json
+import socket
+import sqlite3
 import subprocess
 import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import httpx
 import pytest
+import uvicorn
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +48,11 @@ CASES = [
     ("9017", "late", [], "deny", 0, None, "DDR-04"),
     ("9001", "missing_items", ["Pizza Rolls"], "deny", 0, None, "DDR-02"),
     ("9001", "missing_items", [], "need_info", 0, None, None),
+    ("9001", "missing_items", ["Garlic Knots", "garlic knots"], "need_info", 0, None, "DDR-02"),
+    ("9017", "never_delivered", [], "escalate", 0, None, "DDR-06"),  # says delivered, customer never got it
+    ("9015", "damaged_items", ["Latte"], "approve", 4.50, "credit", "DDR-02"),
+    ("9015", "poor_quality", ["Avocado Toast"], "approve", 10.00, "credit", "DDR-02"),
+    ("9004", "late", [], "deny", 0, None, "DDR-04"),
 ]
 
 
@@ -85,3 +98,87 @@ def test_escalation_saved(client):
     r = client.post("/escalations", json={"order_id": "9014", "summary": "allergic reaction"})
     assert r.status_code == 200 and r.json()["escalation_id"] == 1
     assert client.post("/escalations", json={"order_id": "nope", "summary": "x"}).status_code == 404
+
+
+def refund(client, oid, issue, items=(), **kw):
+    return client.post("/refunds", json={"order_id": oid, "issue_type": issue, "item_names": list(items), **kw})
+
+
+def test_item_name_spelling_cannot_get_a_second_refund(client):
+    assert refund(client, "9001", "missing_items", ["garlic  knots"]).status_code == 200
+    assert client.get("/orders/9001").json()["refunded_items"] == ["Garlic Knots"]
+    for name in ("garlic knots", "GARLIC KNOTS", "Garlic Knots"):
+        assert refund(client, "9001", "wrong_items", [name]).status_code == 409
+
+
+def test_nothing_more_after_a_full_refund(client):
+    assert refund(client, "9016", "whole_order_wrong", method="cash").status_code == 200
+    for issue, items in (("missing_items", ["Chicken Alfredo"]), ("late", []), ("whole_order_wrong", [])):
+        r = elig(client, "9016", issue, items)
+        assert r["decision"] == "deny" and r["rule_ids"] == ["DDR-10"]
+
+
+def add_order(client, tmp_path, oid, items):
+    """Copy order 9001 with other items, for cases the generated orders don't have."""
+    conn = sqlite3.connect(tmp_path / "orders.db")
+    row = list(conn.execute("SELECT * FROM orders WHERE order_id='9001'").fetchone())
+    row[0], row[1], row[5] = oid, "C500", json.dumps(items)
+    row[6] = sum(i["quantity"] * i["price"] for i in items)
+    conn.execute(f"INSERT INTO orders VALUES ({','.join('?' * len(row))})", row)
+    conn.commit()
+    conn.close()
+
+
+def test_refunds_only_the_units_that_are_affected(client, tmp_path):
+    add_order(client, tmp_path, "T1", [{"name": "Fries", "quantity": 2, "price": 4.5}])
+    r = refund(client, "T1", "missing_items", ["Fries"]).json()
+    assert r["amount"] == 4.5 and "1 of 2 x Fries" in r["reason"]
+    assert elig(client, "T1", "missing_items", ["Fries", "Fries"])["decision"] == "need_info"
+    assert refund(client, "T1", "missing_items", ["Fries"]).json()["amount"] == 4.5
+    assert refund(client, "T1", "missing_items", ["Fries"]).status_code == 409
+
+
+def test_big_refund_cannot_be_split(client, tmp_path):
+    add_order(client, tmp_path, "T2", [{"name": "Platter", "quantity": 1, "price": 42.0}, {"name": "Roll", "quantity": 1, "price": 14.0}])
+    assert refund(client, "T2", "missing_items", ["Platter"]).status_code == 200
+    r = elig(client, "T2", "missing_items", ["Roll"])
+    assert r["decision"] == "escalate" and r["rule_ids"] == ["DDR-07"]
+
+
+def test_customer_only_reaches_their_own_orders(client):
+    mine, other = {"X-Customer-Id": "C001"}, {"X-Customer-Id": "C002"}
+    body = {"order_id": "9001", "issue_type": "missing_items", "item_names": ["Garlic Knots"]}
+    assert client.get("/orders/9001", headers=other).status_code == 404
+    assert client.get("/orders/9001/eligibility", params={"issue_type": "late"}, headers=other).status_code == 404
+    assert client.post("/refunds", json=body, headers=other).status_code == 404
+    assert client.post("/escalations", json={"order_id": "9001", "summary": "x"}, headers=other).status_code == 404
+    assert client.get("/orders/9001", headers=mine).status_code == 200
+    assert client.post("/refunds", json=body, headers=mine).status_code == 200
+
+
+@pytest.fixture()
+def live_server(client):
+    """The order service on a real port, because TestClient handles one request at a time."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(client.app, port=port, log_level="critical"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while not server.started:
+        time.sleep(0.05)
+    yield f"http://127.0.0.1:{port}"
+    server.should_exit = True
+    thread.join()
+
+
+def test_many_requests_at_once(live_server):
+    def lookup(_):
+        return httpx.get(f"{live_server}/orders/9001", trust_env=False).status_code
+
+    def late_refund(_):
+        return httpx.post(f"{live_server}/refunds", json={"order_id": "9008", "issue_type": "late"}, trust_env=False).status_code
+
+    with ThreadPoolExecutor(20) as pool:
+        assert set(pool.map(lookup, range(60))) == {200}
+        assert sorted(pool.map(late_refund, range(20))) == [200] + [409] * 19
