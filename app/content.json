@@ -42,8 +42,7 @@
     "role_label": "I am a",
     "roles": {"customer": "Customer", "courier": "Courier"},
     "account_label": "Signed in as",
-    "order_label": "Order",
-    "no_order": "No order, just a question",
+    "orders_label": "Orders on this account",
     "setup_label": "Answer check",
     "setups": {
       "A": {"name": "Off", "text": "Replies go out unchecked."},
@@ -83,7 +82,7 @@
       "order_service_down": "We can't reach the order system right now. Policy questions still work.",
       "check_failed": "The answer check couldn't run, so this reply was held back.",
       "no_connection": "That didn't go through. Check your connection and send it again.",
-      "empty_message": "Type a question first."
+      "no_key": "There is no API key. Stop the app and start it with: uv run --env-file .env streamlit run app/streamlit_app.py"
     }
   },
   "demo_questions": [
@@ -94,7 +93,7 @@
   ],
   "results": {
     "heading": "Does the check help?",
-    "text": "We wrote 150 questions with known answers. We used 30 to tune the system and kept the other {test_count} for the final test.",
+    "text": "We put {answers} questions with known answers through three versions: no check, the first check only, and both checks. None of these questions were used to tune the system.",
     "source": "eval/results/test/summary.csv",
     "metrics": [
       {"column": "made_up", "label": "Answers with a made-up claim", "good": "lower", "A": null, "B": null, "C": null},
@@ -103,7 +102,8 @@
       {"column": "latency_median_s", "label": "Typical time per answer", "good": "lower", "A": null, "B": null, "C": null}
     ],
     "empty_state": "The final test hasn't been run yet.",
-    "caption": "Share of {answers} test questions. A separate model scored the answers, and we labelled 40 of them by hand to check it."
+    "caption": "In brackets: the 95% range. If two ranges overlap a lot, the difference could be chance. A separate model scored the answers.",
+    "labelled": "We also labelled 40 answers by hand to check that model."
   },
   "limits": {
     "heading": "What it won't do",

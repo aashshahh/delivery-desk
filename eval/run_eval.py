@@ -50,6 +50,12 @@ def pick(questions, limit):
     return [questions[n * len(questions) // limit] for n in range(limit)]
 
 
+def unused(questions):
+    """Leave out the questions from round 1. We read those answers to find what to fix, so they can't test the fixes."""
+    used = {r["id"] for r in load_jsonl(RESULTS / "round1" / "A.jsonl")}
+    return [q for q in questions if q["id"] not in used]
+
+
 def saved_answer(a):
     """Turn a setup A trace back into what agent.answer() returned."""
     return {"draft": a["attempts"][0]["draft"], "cited": a["sources"], **{k: a[k] for k in ("passages", "condensed", "tool_calls", "usage", "model")}}
@@ -114,6 +120,7 @@ def main():
     parser.add_argument("--setup", choices="ABCD", required=True)
     parser.add_argument("--split", choices=["dev", "test"], default="test")
     parser.add_argument("--limit", type=int, help="only this many questions, spread evenly over the question types")
+    parser.add_argument("--unused", action="store_true", help="only questions that weren't in round 1")
     parser.add_argument("--workers", type=int, default=4, help="questions at the same time; use 1 for a local model")
     parser.add_argument("--resume", action="store_true", help="keep finished questions and run the rest")
     parser.add_argument("--fresh", action="store_true", help="throw away the old results for this setup")
@@ -126,7 +133,10 @@ def main():
     if old and not (args.resume or args.fresh):
         sys.exit(f"{out.relative_to(ROOT)} already has {len(old)} results. Add --resume to finish it or --fresh to start over.")
     done = [r for r in old if not r["error"]] if args.resume else []
-    questions, first = pick(load_questions(args.split), args.limit), {}
+    questions, first = load_questions(args.split), {}
+    if args.unused:
+        questions = unused(questions)
+    questions = pick(questions, args.limit)
     if args.setup in "BC":
         first = {r["id"]: r for r in load_jsonl(RESULTS / args.split / "A.jsonl") if not r["error"]}
         missing = [q["id"] for q in questions if q["id"] not in first]

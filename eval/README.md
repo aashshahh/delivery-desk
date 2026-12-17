@@ -24,9 +24,9 @@ When a customer must first choose cash or credit, the right action is `answer`: 
 
 ```
 uv run --env-file .env python eval/run_eval.py --setup A --split dev --limit 5     # quick try, prints the time and cost
-uv run --env-file .env python eval/run_eval.py --setup A
-uv run --env-file .env python eval/run_eval.py --setup B
-uv run --env-file .env python eval/run_eval.py --setup C
+uv run --env-file .env python eval/run_eval.py --setup A --unused
+uv run --env-file .env python eval/run_eval.py --setup B --unused
+uv run --env-file .env python eval/run_eval.py --setup C --unused
 uv run --env-file .env python eval/score.py                 # shows the price and asks first
 uv run python eval/charts.py
 uv run python eval/labels.py make        # everyone fills in their sheet in eval/labels/
@@ -34,6 +34,14 @@ uv run python eval/labels.py score
 ```
 
 Run A before B and C. They check the drafts A saved, so you pay for the agent once, and any difference between the setups comes from the guardrail.
+
+## Two rounds
+
+`results/round1/` has 60 test questions run on the first version. We read those answers for the error analysis and fixed two causes: the number check blocked
+correct sums, and the agent looked up an order called "None". We also told the scoring judge that offers and the user's own description of a problem aren't made-up claims.
+Round 2, in `results/test/`, uses the 60 test questions nobody had looked at (`--unused`). Don't compare the two rounds number by number: the questions and the judge's
+instructions both changed. Compare A, B and C inside one round.
+
 To spend less, add `--limit 60` to all three: it takes half of every question type. Say in the write-up how many questions you ran.
 
 Setup D, the open model, needs [Ollama](https://ollama.com) running and about 16 GB of memory. Only the model changes; retrieval still uses OpenAI embeddings.

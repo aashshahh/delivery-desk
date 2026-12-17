@@ -24,10 +24,11 @@ See `docs/proposal.pdf` for the full plan.
 | `eval/questions_retrieval.jsonl`, `eval/check_retrieval.py` | 54 everyday questions, at least one per article, and the top 5 hit rate on them |
 | `eval/check_guardrail.py` | Runs the guardrail on `guardrail_drafts.jsonl` (44 drafts for tuning it) and `guardrail_holdout.jsonl` (24 for checking, don't tune on these) |
 | `traces/example.jsonl` | One trace line showing the log format. Real traces stay out of git |
+| `app/streamlit_app.py`, `app/content.json` | The website, and every word on it |
 | `tests/` | Order service, refund policy, agent, knowledge base and guardrail tests (no key needed) |
 | `docs/` | Assignment sheet, proposal, rulebook draft |
 
-Still to add: evaluation and Streamlit app (Sanat).
+See `eval/README.md` for how the evaluation works.
 
 ## Interface for the app and the evaluation
 
@@ -102,6 +103,7 @@ uv run pytest
 uv run --env-file .env python scripts/run_agent_cases.py   # 16 edge cases through the real agent (needs the key)
 uv run --env-file .env python scripts/run_agent_cases.py C # the same cases through the whole pipeline in setup C
 uv run python eval/check_guardrail.py                      # Layer 1 on the test drafts; --judge adds Layer 2, --compare tries two judge models (both need the key)
+uv run --env-file .env streamlit run app/streamlit_app.py  # the website. It starts its own order service on a throwaway database
 uv run uvicorn src.order_api:app                                      # terminal 1
 uv run --env-file .env python -m src.pipeline "Order 9001 came without the garlic knots." --setup C   # terminal 2
 ```

@@ -37,8 +37,9 @@ Answer two separate questions.
 1. made_up: list every claim in the reply that the sources don't support. Quote the words from the reply.
    Include policies, amounts, deadlines and order facts that are missing from the sources or different in them, and actions the reply says were done
    when no tool result shows them. Simple arithmetic from the sources is supported. A decision from the order service is supported.
-   Leave out greetings, sympathy, questions, offers to help, general safety advice, and saying that something isn't covered or can't be confirmed.
-   The user's own words are not a source. The gold answer is not a source either. If everything is supported, return an empty list.
+   Leave out greetings, sympathy, questions, requests for details, general safety advice, and saying that something isn't covered or can't be confirmed.
+   Leave out offers to look into something or pass it to a person, because the assistant can do both.
+   Repeating what the user says happened to them ("your pizza arrived cold") is not made up. But a policy, promise or amount that only the user mentions is not supported. The gold answer is not a source either. If everything is supported, return an empty list.
 
 2. correct: does the reply give the user the same outcome and key facts as the gold answer?
    Different wording, extra supported detail and a different order are fine. It is not correct if it gives another amount, deadline or decision,

@@ -1,0 +1,18 @@
+[server]
+address = "127.0.0.1"  # only this computer. Without it anyone on the same Wi-Fi could use the app, and our API key with it
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"  # details go to the terminal, not to the screen
+
+[theme]
+base = "light"
+primaryColor = "#0b6b53"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f2"
+textColor = "#1b1f1d"
+borderColor = "#d9ded9"
+baseRadius = "small"

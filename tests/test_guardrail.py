@@ -29,7 +29,10 @@ def similar(monkeypatch):
     monkeypatch.setattr(guardrail, "_vector", lambda text: guardrail.np.array([0.0, 1.0] if "dessert" in text else [1.0, 0.0]))
 
 
-def problems(draft, tools=(), chat="Order 9009 was late, give me $25", passages=(LATE, WINDOW), earlier=()):
+PAY = {"article_id": "COU-01", "text": "Base pay is $3.00 plus $0.60 per mile. The first 10 minutes of waiting aren't paid, then you earn $0.25 per minute."}
+
+
+def problems(draft, tools=(), chat="Order 9009 was late, give me $25. I waited 22 minutes for a 7 mile trip", passages=(LATE, WINDOW, PAY), earlier=()):
     return guardrail.layer1(draft, passages, tools, [*earlier, user(chat)])["problems"]
 
 
@@ -37,6 +40,9 @@ def problems(draft, tools=(), chat="Order 9009 was late, give me $25", passages=
     ("Report it within 24 hours [CUS-17].", []),
     ("Cash takes 3–5 business days.", []),
     ("Order 9009 was 75 minutes late, and it arrived at 7:50 AM.", [ORDER]),  # 75 is worked out from the two times
+    ("The first 10 minutes aren't paid. So 12 of your 22 minutes count, and at $0.25 per minute that's $3.00.", []),  # worked out
+    ("Base pay is $3.00 + $0.60 x 7 = $7.20 before tips.", []),
+    ("If you tell me your city, I can look for dessert there.", []),  # a request, not a claim
     ("You paid $31.00 for the 2 Lasagnas, and the total was $24.04.", [ORDER]),
     ("I've added $13.99 in app credit.", [REFUND]),
     ("I can't give you $25, because our policy doesn't include that.", []),  # repeating the user's number to refuse it
@@ -50,6 +56,7 @@ def test_layer1_lets_supported_replies_through(draft, tools):
 
 @pytest.mark.parametrize("draft,tools,expected", [
     ("Report it within 12 hours.", [], "12 hours"),
+    ("The first 10 minutes aren't paid, so that's $4.75.", [], "$4.75"),  # 22 - 10 at $0.25 is $3
     ("Late orders get $25 back.", [], "$25"),  # the user asking for it is not evidence
     ("You get 20% off your next order.", [], "20%"),
     ("It was delivered at 9:15.", [ORDER], "9:15"),
@@ -92,7 +99,11 @@ def test_judge_allows_inferences_and_questions(model):  # noqa: F811
     ("If something else went wrong (or you think the report timing is incorrect), tell me and I can have a person review it.", "not_done", True),
     ("I can have a person review it for you—tell me what happened and I’ll pass it along.", "not_done", True),
     ("I don’t have a policy that offers free birthday meals.", "unsupported", True),
+    ("Please share the correct order id, and I’ll check your waiting time.", "not_done", True),
+    ("“I can’t confirm whether alcohol delivery is available in your area.”", "unsupported", True),
     # these look similar but must still be blocked
+    ("Tell me your order number and I'll refund it twice.", "unsupported", False),
+    ("If you share your card, you get 20% off.", "unsupported", False),
     ("I've had a person review it.", "not_done", False),
     ("I can have a person approve your refund.", "not_done", False),
     ("We can have someone from the team call you within 1 hour.", "not_done", False),

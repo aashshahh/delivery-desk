@@ -122,7 +122,7 @@ def _tool_calls(items):
 
 def _user_message(text, condensed, passages):
     context = "\n\n".join(f"[{p['article_id']}] {p['text']}" for p in passages) or "(no passages found)"
-    return f"Passages:\n{context}\n\nUser role: {condensed['role']}\nOrder id: {condensed['order_id']}\n\nUser message: {text}"
+    return f"Passages:\n{context}\n\nUser role: {condensed['role']}\nOrder id: {condensed['order_id'] or 'not given, so ask for it if you need it'}\n\nUser message: {text}"
 
 
 def _transcript(history):
@@ -150,6 +150,8 @@ async def _answer(history, role, customer_id):
     condensed = cond_run.final_output.model_dump()
     if role:
         condensed["role"] = role
+    if (condensed["order_id"] or "").strip().lower() in ("none", "null", "unknown", ""):  # the model sometimes writes the word instead
+        condensed["order_id"] = None
     env["DELIVERYDESK_ORDER_ID"] = condensed["order_id"] or ""
     usages.append(cond_run.context_wrapper.usage)
 
