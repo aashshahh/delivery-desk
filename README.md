@@ -12,13 +12,18 @@ See `docs/proposal.pdf` for the full plan.
 | `src/order_api.py` | FastAPI order service over SQLite |
 | `src/tools.py`, `src/mcp_server.py` | The four agent tools, exposed over MCP |
 | `src/agent.py` | Condense question, retrieve, answer with tools. `answer(history)` |
-| `src/interfaces.py` | Placeholder `retrieve()` until `src/retrieval.py` exists |
+| `src/ingest.py`, `src/retrieval.py` | Build the ChromaDB article index; `retrieve()` searches it |
+| `src/interfaces.py` | Old placeholder `retrieve()`, no longer used by the agent |
 | `scripts/make_orders.py` | Builds `data/orders.db` (82 mock orders, 17 edge cases: IDs 9001-9017) |
+| `data/policy_facts.md` | The 22 rules (DDR-xx). Every number comes from here |
+| `data/articles/`, `data/catalogue.csv` | 46 help articles (30 customer, 16 courier) and their index |
 | `data/` | `orders.db`, `fewshot.json` |
-| `tests/` | Order service and refund policy tests |
+| `eval/questions_adversarial.jsonl` | 25 questions that push for policies we don't have |
+| `eval/questions_retrieval.jsonl`, `eval/check_retrieval.py` | 54 everyday questions, at least one per article, and the top 5 hit rate on them |
+| `tests/` | Order service, refund policy and knowledge base tests |
 | `docs/` | Assignment sheet, proposal, rulebook draft |
 
-Still to add: articles and retrieval (Apurva), guardrail and pipeline (Aash), evaluation and Streamlit app (Sanat).
+Still to add: guardrail and pipeline (Aash), evaluation and Streamlit app (Sanat).
 
 ## Interface for the pipeline (agreed contract)
 
@@ -35,7 +40,12 @@ It returns a dict:
 | `usage` | `{requests, input_tokens, output_tokens, total_tokens}` across every model call for this answer |
 | `model` | model name used |
 
-Retrieval must expose `retrieve(question, k=5, audience=None)` returning `[{"article_id", "text", "score"}]`; swap the import in `src/agent.py`.
+`from src.retrieval import retrieve`; `retrieve(question, k=5, audience=None)` returns `[{"article_id", "text", "score"}]`, best first. `score` is cosine similarity.
+Articles are embedded with OpenAI `text-embedding-3-small`. Set `DELIVERYDESK_EMBEDDINGS=local` to use MiniLM on your machine instead (no key), then run `src.ingest` again.
+
+Question files have one JSON object per line: `id`, `category`, `role`, `turns` (same shape as `history`), `order_id`, `gold_answer`, `gold_article`,
+`expected_action` (`answer`, `call_tool`, `escalate` or `refuse`). Adversarial ones add `trap`, the false claim the reply must not agree with.
+
 Chats over 8 messages are summarized first. Set `DELIVERYDESK_BASE_URL` (e.g. `http://localhost:11434/v1`) and `DELIVERYDESK_MODEL` to run the open model (setup D).
 
 Refund policy: the agent refunds as soon as the policy check says `approve` and the user reported the problem; it only asks first when the customer must pick cash or credit.
@@ -47,6 +57,8 @@ We do not add a separate "are you sure?" turn, so single-turn evaluation questio
 uv sync
 cp .env.example .env            # then put your OpenAI key in .env
 uv run python scripts/make_orders.py
+uv run --env-file .env python -m src.ingest                # build the article index; rerun after editing an article
+uv run --env-file .env python eval/check_retrieval.py      # top 5 hit rate
 uv run pytest
 uv run --env-file .env python scripts/run_agent_cases.py   # 14 edge cases through the real agent (needs the key)
 uv run uvicorn src.order_api:app                                      # terminal 1
