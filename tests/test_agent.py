@@ -99,6 +99,13 @@ def test_escalation_saves_the_whole_conversation(model, tmp_path):
     assert row[0] == "user: I feel sick\nassistant: Which order?\nuser: 9014"
 
 
+@pytest.mark.parametrize("customer,saved", [("C001", "9001"), ("C002", None)])  # 9001 isn't C002's order
+def test_escalation_without_an_order_id_uses_the_one_from_the_chat(model, tmp_path, customer, saved):
+    model.tool_call = ("escalate_to_human", {"summary": "food safety"})
+    agent.answer([user("I got sick after eating order 9001")], customer_id=customer)
+    assert sqlite3.connect(tmp_path / "orders.db").execute("SELECT order_id FROM escalations").fetchall() == [(saved,)]
+
+
 def test_long_chat_is_summarized_without_an_openai_key(model):
     history = [user(f"m{i}") if i % 2 == 0 else {"role": "assistant", "content": f"m{i}"} for i in range(9)]
     assert agent.answer(history)["usage"]["requests"] == 4  # one extra call for the summary

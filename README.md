@@ -45,7 +45,7 @@ The same dict is added as one line to `traces/<setup>.jsonl`, so scoring can rea
 |---|---|
 | `reply` | what the user sees |
 | `status` | `unchecked` (setup A), `passed`, `retried` (passed after one rewrite) or `escalated` (blocked twice, so a person gets it) |
-| `sources` | article ids cited in the reply |
+| `sources` | ids of the articles the reply is based on, for the app to show |
 | `attempts` | each draft with its check: Layer 1 scores and problems, Layer 2 verdict |
 | `passages`, `tool_calls`, `condensed`, `history` | what the reply was based on |
 | `latency_s`, `usage`, `cost_usd` | totals for the question, judge and rewrite included |

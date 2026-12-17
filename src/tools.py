@@ -1,7 +1,7 @@
 """The four agent tools. Each one calls the order service, so start it first: uv run uvicorn src.order_api:app
 
 agent.py starts these in their own process and passes settings as environment variables: ORDER_API_URL,
-DELIVERYDESK_CUSTOMER_ID (who is signed in) and DELIVERYDESK_CONVERSATION (the chat, saved when a case is escalated).
+DELIVERYDESK_CUSTOMER_ID (who is signed in), DELIVERYDESK_ORDER_ID (the order the chat is about) and DELIVERYDESK_CONVERSATION (the chat, saved when a case is escalated).
 """
 import os
 from urllib.parse import quote
@@ -53,4 +53,9 @@ def issue_refund(order_id: str, issue_type: str, item_names: list[str] | None = 
 def escalate_to_human(summary: str, order_id: str | None = None) -> dict:
     """Hand the case to a human agent with a short summary. The conversation is attached automatically."""
     conversation = os.environ.get("DELIVERYDESK_CONVERSATION", "")
-    return _call("POST", "/escalations", json={"summary": summary, "order_id": _id(order_id) if order_id else None, "conversation": conversation})
+    # The model sometimes leaves the order id out, so fall back to the one from the chat.
+    body = {"summary": summary, "order_id": _id(order_id or os.environ.get("DELIVERYDESK_ORDER_ID") or "") or None, "conversation": conversation}
+    result = _call("POST", "/escalations", json=body)
+    if result.get("status") == 404 and not order_id:  # the fallback id was wrong, but the case still has to reach a person
+        result = _call("POST", "/escalations", json={**body, "order_id": None})
+    return result

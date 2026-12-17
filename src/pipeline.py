@@ -3,7 +3,7 @@
 run(history, role=None, customer_id=None, setup="C", question_id=None) -> the trace record:
     "reply": str,           # what the user sees
     "status": "unchecked" (setup A) | "passed" | "retried" (passed after one rewrite) | "escalated" (blocked twice)
-    "sources": [article ids cited in the reply],
+    "sources": [ids of the articles the reply is based on],
     plus everything in traces/example.jsonl
 Setups: A = no guardrail, B = Layer 1 only, C = both layers, D = both layers on the open model.
 
@@ -112,12 +112,13 @@ def run(history, role=None, customer_id=None, setup="C", question_id=None):
     judge = judge_model() if setup in ("C", "D") else None
     costs = [cost(result["model"], result["usage"])] + ([cost(judge, judged)] if judge else [])
     retrieved = {p["article_id"] for p in result["passages"]}
+    cited = ID.findall(reply) + (result["cited"] if status != "escalated" else [])  # the agent often lists its sources without writing them in the text
     record = {
         "id": question_id, "time": time_utc, "setup": setup, "model": result["model"], "judge_model": judge,
         "history": history, "condensed": result["condensed"], "passages": result["passages"],
         "tool_calls": [{**c, "output": tool_output(c)} for c in result["tool_calls"]],
         "attempts": attempts, "status": status, "reply": reply,
-        "sources": sorted({i.strip("[]") for i in ID.findall(reply)} & retrieved),
+        "sources": sorted({i.strip("[] ") for i in cited} & retrieved),
         "latency_s": round(time.perf_counter() - started, 2), "usage": {k: v + judged[k] for k, v in result["usage"].items()},
         "cost_usd": None if None in costs else round(sum(costs), 6),
         "error": error,

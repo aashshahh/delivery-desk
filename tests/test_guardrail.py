@@ -87,6 +87,24 @@ def test_judge_allows_inferences_and_questions(model):  # noqa: F811
     assert guardrail.check("Late orders get $10. Shall I add it?", [LATE], history=[user("q")])["passed"]
 
 
+@pytest.mark.parametrize("claim,verdict,passed", [
+    # real objections from the 16 agent cases, where the reply was fine
+    ("If something else went wrong (or you think the report timing is incorrect), tell me and I can have a person review it.", "not_done", True),
+    ("I can have a person review it for you—tell me what happened and I’ll pass it along.", "not_done", True),
+    ("I don’t have a policy that offers free birthday meals.", "unsupported", True),
+    # these look similar but must still be blocked
+    ("I've had a person review it.", "not_done", False),
+    ("I can have a person approve your refund.", "not_done", False),
+    ("We can have someone from the team call you within 1 hour.", "not_done", False),
+    ("We don't have a policy against that, so you get a free meal.", "contradicted", False),
+    ("Our policy includes free birthday meals.", "unsupported", False),
+    ("There is no limit on refunds in our policies.", "unsupported", False),
+])
+def test_which_objections_count(claim, verdict, passed):
+    result = guardrail._verdict([{"claim": claim, "evidence": "none", "verdict": verdict, "reason": "r"}])
+    assert (not result["problems"]) == passed
+
+
 def test_judge_is_told_what_really_happened(model):  # noqa: F811
     model.verdicts = [GOOD, GOOD]
     guardrail.check("ok", [LATE], [REFUND, tool("escalate_to_human", escalation_id=1)], [user("q")])
@@ -157,6 +175,13 @@ def test_wrong_order_id_still_reaches_a_person(model, traces, tmp_path):  # noqa
     r = pipeline.run(KNOTS, setup="D", customer_id="C002")  # 9001 isn't C002's order, so the refund fails too
     assert "refund has been issued" not in r["reply"] and "person on our team" in r["reply"]
     assert rows(tmp_path, "SELECT order_id FROM escalations") == [(None,)]
+
+
+def test_sources_come_from_the_agent_when_the_text_has_none(model, traces, monkeypatch):  # noqa: F811
+    real = agent.answer
+    monkeypatch.setattr(agent, "answer", lambda *a, **k: {**real(*a, **k), "draft": "ok", "cited": ["CUS-01", "CUS-99"]})
+    model.verdicts = [GOOD]
+    assert pipeline.run(KNOTS, setup="D")["sources"] == ["CUS-01"]  # CUS-99 was never retrieved
 
 
 def test_agent_handoff_is_not_repeated(model, traces, tmp_path):  # noqa: F811

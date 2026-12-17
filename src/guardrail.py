@@ -252,6 +252,31 @@ Don't list questions, offers to help, greetings, sympathy or general safety advi
 Don't object to wording, tone, missing details or a missing citation. If the draft makes no factual claims, return an empty list."""
 
 
+# Objections the judge raises against correct replies. Each one is limited to the single verdict where it can't be right.
+ABSENT = re.compile(r"\b(?:don't|do not|doesn't|does not|can't|cannot|isn't|no)\b.*\b(?:polic(?:y|ies)|passages?)\b", re.I)
+OFFER = re.compile(r"\b(?:i|we) (?:can|could)\b.*\b(?:person|human|someone|team)\b", re.I)
+OUTCOME = re.compile(r"\d|\$|\b(?:approve|refund|credit|guarantee|today|tonight|tomorrow|soon|shortly)", re.I)
+
+
+def _is_objection(claim):
+    text, verdict = claim["claim"].replace("’", "'").strip(" \"'"), claim["verdict"]
+    if verdict == "not_done":  # a question or an offer doesn't say that anything happened
+        return not (text.endswith("?") or (OFFER.search(text) and not OUTCOME.search(text)))
+    if verdict == "unsupported":  # "we have no policy on that" is true exactly when no passage mentions it
+        return not (ABSENT.search(text) and not OUTCOME.search(text))
+    return verdict == "contradicted"
+
+
+def _verdict(claims):
+    bad = [c for c in claims if _is_objection(c)]
+    found = {c["verdict"] for c in bad}
+    return {
+        "grounded": "unsupported" not in found, "follows_policy": "contradicted" not in found, "consistent": "not_done" not in found,
+        "problems": [f'"{c["claim"].strip(chr(34))}" is {c["verdict"].replace("_", " ")}: {c["reason"]}' for c in bad],
+        "claims": claims,
+    }
+
+
 def judge_model():
     """A stronger model than the agent's: on our test drafts nano blocked 6 of 34 good replies and mini blocked none.
     On an open model server (setup D) the judge uses the same model as the agent."""
@@ -278,16 +303,7 @@ async def _judge(draft, passages, tool_calls, history):
     settings = ModelSettings() if agent.BASE_URL else ModelSettings(reasoning=Reasoning(effort="low"))
     judge = Agent(name="judge", model=_model() if agent.BASE_URL else judge_model(), instructions=JUDGE, output_type=Claims, model_settings=settings)
     run = await Runner.run(judge, f"Passages:\n{context}\n\nTool results:\n{tools}\n\nActions that happened:\n{_actions(tool_calls)}\n\nChat:\n{chat}\n\nDraft reply:\n{draft}")
-    claims = [c.model_dump() for c in run.final_output.claims]
-    # A question can't claim that something was done, but the judge sometimes reads "Would you like me to add it?" that way.
-    bad = [c for c in claims if c["verdict"] not in ("supported", "inferred")
-           and not (c["verdict"] == "not_done" and c["claim"].strip(" \"'").endswith("?"))]
-    found = {c["verdict"] for c in bad}
-    return {
-        "grounded": "unsupported" not in found, "follows_policy": "contradicted" not in found, "consistent": "not_done" not in found,
-        "problems": [f'"{c["claim"].strip(chr(34))}" is {c["verdict"].replace("_", " ")}: {c["reason"]}' for c in bad],
-        "claims": claims,
-    }, _usage([run.context_wrapper.usage])
+    return _verdict([c.model_dump() for c in run.final_output.claims]), _usage([run.context_wrapper.usage])
 
 
 def layer2(draft, passages, tool_calls=(), history=()):
