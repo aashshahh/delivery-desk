@@ -12,6 +12,8 @@ See `docs/proposal.pdf` for the full plan.
 | `src/order_api.py` | FastAPI order service over SQLite |
 | `src/tools.py`, `src/mcp_server.py` | The four agent tools, exposed over MCP |
 | `src/agent.py` | Condense question, retrieve, answer with tools. `answer(history)`, and `rewrite()` for the guardrail |
+| `src/guardrail.py` | Checks a draft. Layer 1: similarity, numbers, claimed actions, citations. Layer 2: LLM judge |
+| `src/pipeline.py` | The whole assistant: answer, check, rewrite once, hand off to a person, log a trace. `run(history, setup)` |
 | `src/ingest.py`, `src/retrieval.py` | Build the ChromaDB article index; `retrieve()` searches it |
 | `src/interfaces.py` | Old placeholder `retrieve()`, no longer used by the agent |
 | `scripts/make_orders.py` | Builds `data/orders.db` (82 mock orders, 17 edge cases: IDs 9001-9017) |
@@ -20,10 +22,38 @@ See `docs/proposal.pdf` for the full plan.
 | `data/` | `orders.db`, `fewshot.json` |
 | `eval/questions_adversarial.jsonl` | 25 questions that push for policies we don't have |
 | `eval/questions_retrieval.jsonl`, `eval/check_retrieval.py` | 54 everyday questions, at least one per article, and the top 5 hit rate on them |
-| `tests/` | Order service, refund policy, agent and knowledge base tests (no key needed) |
+| `eval/check_guardrail.py` | Runs the guardrail on `guardrail_drafts.jsonl` (44 drafts for tuning it) and `guardrail_holdout.jsonl` (24 for checking, don't tune on these) |
+| `traces/example.jsonl` | One trace line showing the log format. Real traces stay out of git |
+| `tests/` | Order service, refund policy, agent, knowledge base and guardrail tests (no key needed) |
 | `docs/` | Assignment sheet, proposal, rulebook draft |
 
-Still to add: guardrail and pipeline (Aash), evaluation and Streamlit app (Sanat).
+Still to add: evaluation and Streamlit app (Sanat).
+
+## Interface for the app and the evaluation
+
+`from src.pipeline import run`; `run(history, role="customer", customer_id="C001", setup="C", question_id="q1")` runs one question and returns a dict.
+The same dict is added as one line to `traces/<setup>.jsonl`, so scoring can read the file. Only `history` is required.
+
+| Setup | Guardrail |
+|---|---|
+| `A` | none |
+| `B` | Layer 1 only |
+| `C` | both layers |
+| `D` | both layers, on the open model (set `DELIVERYDESK_BASE_URL` and `DELIVERYDESK_MODEL`) |
+
+| Key | Meaning |
+|---|---|
+| `reply` | what the user sees |
+| `status` | `unchecked` (setup A), `passed`, `retried` (passed after one rewrite) or `escalated` (blocked twice, so a person gets it) |
+| `sources` | article ids cited in the reply |
+| `attempts` | each draft with its check: Layer 1 scores and problems, Layer 2 verdict |
+| `passages`, `tool_calls`, `condensed`, `history` | what the reply was based on |
+| `latency_s`, `usage`, `cost_usd` | totals for the question, judge and rewrite included |
+| `error` | set when the check itself failed, for example an API timeout. The status is then `escalated`, so leave these out of the scores |
+| `id`, `time`, `setup`, `model`, `judge_model` | which run this was |
+
+A handoff can come from the guardrail (`status` is `escalated`) or from the agent (`escalate_to_human` in `tool_calls`). Traces are added to the end of the file,
+so delete the old file before a full run. Reset `data/orders.db` too, or refunds from the last run change the answers.
 
 ## Interface for the pipeline (agreed contract)
 
@@ -70,8 +100,10 @@ uv run --env-file .env python -m src.ingest                # build the article i
 uv run --env-file .env python eval/check_retrieval.py      # top 5 hit rate
 uv run pytest
 uv run --env-file .env python scripts/run_agent_cases.py   # 16 edge cases through the real agent (needs the key)
+uv run --env-file .env python scripts/run_agent_cases.py C # the same cases through the whole pipeline in setup C
+uv run python eval/check_guardrail.py                      # Layer 1 on the test drafts; --judge adds Layer 2, --compare tries two judge models (both need the key)
 uv run uvicorn src.order_api:app                                      # terminal 1
-uv run --env-file .env python -m src.agent "Order 9001 came without the garlic knots."   # terminal 2
+uv run --env-file .env python -m src.pipeline "Order 9001 came without the garlic knots." --setup C   # terminal 2
 ```
 
 Refunds are saved in `data/orders.db`, so the same refund is denied the second time. Before a demo, run `uv run python scripts/make_orders.py` to reset it.

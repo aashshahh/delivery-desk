@@ -30,6 +30,8 @@ class FakeModel(BaseHTTPRequestHandler):
             message["content"] = "customer, order 9001"
         elif prompt.startswith("Rewrite the user"):
             message["content"] = json.dumps({"question": "q", "role": "customer", "issue_type": "missing_items", "order_id": "9001"})
+        elif prompt.startswith("You check replies"):  # the guardrail's judge: give out server.verdicts in order
+            message["content"] = json.dumps(self.server.verdicts.pop(0))
         elif body.get("tools") and last["role"] != "tool":
             name, args = self.server.tool_call
             message = {"role": "assistant", "content": None, "tool_calls": [
@@ -49,7 +51,7 @@ class FakeModel(BaseHTTPRequestHandler):
 @pytest.fixture()
 def model(live_server, monkeypatch):  # noqa: F811
     server = ThreadingHTTPServer(("127.0.0.1", 0), FakeModel)
-    server.requests, server.audiences, server.tool_call = [], [], ("issue_refund", KNOTS)
+    server.requests, server.audiences, server.verdicts, server.tool_call = [], [], [], ("issue_refund", KNOTS)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     monkeypatch.setattr(agent, "BASE_URL", f"http://127.0.0.1:{server.server_port}/v1")
     monkeypatch.setattr(agent, "retrieve", lambda q, k, audience: server.audiences.append(audience) or [PASSAGE])
