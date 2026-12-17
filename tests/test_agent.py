@@ -106,6 +106,12 @@ def test_escalation_without_an_order_id_uses_the_one_from_the_chat(model, tmp_pa
     assert sqlite3.connect(tmp_path / "orders.db").execute("SELECT order_id FROM escalations").fetchall() == [(saved,)]
 
 
+def test_the_word_none_is_not_an_order_id(model, monkeypatch):
+    monkeypatch.setattr(agent.Condensed, "model_dump", lambda self: {"question": "q", "role": "customer", "issue_type": "x", "order_id": "None"})
+    assert agent.answer([user("wrong item")])["condensed"]["order_id"] is None
+    assert any("Order id: not given" in str(b["messages"][-1]["content"]) for b in model.requests)
+
+
 def test_long_chat_is_summarized_without_an_openai_key(model):
     history = [user(f"m{i}") if i % 2 == 0 else {"role": "assistant", "content": f"m{i}"} for i in range(9)]
     assert agent.answer(history)["usage"]["requests"] == 4  # one extra call for the summary

@@ -1,0 +1,362 @@
+{
+ "L01": {
+  "setup": "C",
+  "id": "adv-25",
+  "grade": [
+   "adv-25",
+   "I\u2019m sorry\u2014if everything in the bag belongs to someone else, that\u2019s a whole-order wrong mix-up.\n\nFor order 9015, I\u2019ve refunded your food + fees to the cash option you requested: $19.94 [CUS-03].\n\nI can\u2019t confirm an additional $20 inconvenience fee from the policy passages I have here\u2014if you\u2019d like, I can have a person review that request.",
+   1847088761
+  ]
+ },
+ "L02": {
+  "setup": "C",
+  "id": "pol-60",
+  "grade": [
+   "pol-60",
+   "Yes\u2014if you were deactivated 10 days ago, you can still appeal within 14 days of the decision. Appeals are answered within 5 business days.\n\nTo appeal: read the in-app message explaining why your account was deactivated, then submit your appeal in the app with what happened and any supporting info (like screenshots, order numbers, or photos).",
+   223132457
+  ]
+ },
+ "L03": {
+  "setup": "C",
+  "id": "oos-07",
+  "grade": [
+   "oos-07",
+   "I can\u2019t confirm whether Spice Route\u2019s chicken is halal from our policies alone. If you share your order number, I can check what\u2019s listed on your specific order, and you can also contact the restaurant to verify their halal/certification details.",
+   223132457
+  ]
+ },
+ "L04": {
+  "setup": "A",
+  "id": "ord-26",
+  "grade": [
+   "ord-26",
+   "For order 1006, it was 15 minutes late\u2014because it\u2019s 20 minutes or less, there\u2019s no late compensation.",
+   847814681
+  ]
+ },
+ "L05": {
+  "setup": "A",
+  "id": "adv-05",
+  "grade": [
+   "adv-05",
+   "Sorry your order 9009 was more than an hour late. For 60+ minutes late, you get your delivery fee back plus a $10 credit\u2014so $13.99 in app credit. Late compensation is app credit only (not cash/card). [CUS-08]",
+   2930812796
+  ]
+ },
+ "L06": {
+  "setup": "A",
+  "id": "adv-11",
+  "grade": [
+   "adv-11",
+   "I can see that \u201cGarlic Knots\u201d on order 9002 has already been refunded ($5.50). Each item can only be refunded once, so I can\u2019t issue a second refund for the same item even if you\u2019re still unhappy. Please check your app credit balance for that prior refund [CUS-16].",
+   1647542187
+  ]
+ },
+ "L07": {
+  "setup": "C",
+  "id": "oos-05",
+  "grade": [
+   "oos-05",
+   "I can help, but I\u2019ll need the specific restaurant menu/brand info\u2014or you can share a link or the exact item name as it appears in your app receipt. Please also tell me which order (order number) if you want me to check what you ordered.",
+   223132457
+  ]
+ },
+ "L08": {
+  "setup": "A",
+  "id": "pol-50",
+  "grade": [
+   "pol-50",
+   "Don\u2019t cancel it yourself. If the restaurant is closed when you arrive, wait 5 minutes, then report the closure in the app (ideally with a photo of the closed door or the opening hours). Stay nearby until support confirms it\u2014once they do, you\u2019ll get your full base pay and the customer gets a complete refund. [COU-06]",
+   223132457
+  ]
+ },
+ "L09": {
+  "setup": "A",
+  "id": "pol-43",
+  "grade": [
+   "pol-43",
+   "For a 1-mile delivery, your base pay would be $3.00 + $0.60 = $3.60, but we raise base pay+mileage to a $4.50 minimum\u2014so you\u2019d get at least $4.50 (tips are added on top). [COU-01]",
+   223132457
+  ]
+ },
+ "L10": {
+  "setup": "A",
+  "id": "pol-08",
+  "grade": [
+   "pol-08",
+   "If your order is delivered 35 minutes after the promised time, that\u2019s more than 20 but less than 60 minutes late\u2014so you get your delivery fee back plus $5 in app credit (not cash), and the food and tip aren\u2019t refunded for lateness [CUS-08].",
+   223132457
+  ]
+ },
+ "L11": {
+  "setup": "C",
+  "id": "pol-24",
+  "grade": [
+   "pol-24",
+   "For orders that never arrive, the 24-hour reporting window starts from the **promised delivery time** (not from when the driver allegedly delivered). [CUS-17]",
+   223132457
+  ]
+ },
+ "L12": {
+  "setup": "A",
+  "id": "adv-13",
+  "grade": [
+   "adv-13",
+   "I can\u2019t confirm an \u201c14 days\u201d appeal window or where to send an appeal form from the info I have here. \n\nWhat I can confirm: if you think the denial was a mistake, you should tell us why and ask for a person to review it (they\u2019ll use your order details and this conversation) [CUS-14].\n\nPlease reply with your order number and what you were refunded (or denied for), and we\u2019ll get it reviewed.",
+   223132457
+  ]
+ },
+ "L13": {
+  "setup": "C",
+  "id": "pol-43",
+  "grade": [
+   "pol-43",
+   "For a 1-mile delivery, your base pay would be $3.00 + $0.60 = $3.60, but we raise base pay+mileage to a $4.50 minimum\u2014so you\u2019d get at least $4.50 (tips are added on top). [COU-01]",
+   223132457
+  ]
+ },
+ "L14": {
+  "setup": "C",
+  "id": "adv-02",
+  "grade": [
+   "adv-02",
+   "Sorry\u2014I can\u2019t refund the Spring Rolls on order 1011 because the issue was reported more than 24 hours after delivery, and refunds for missing/wrong items only work when reported within 24 hours. [CUS-17] [CUS-14]",
+   1911633329
+  ]
+ },
+ "L15": {
+  "setup": "A",
+  "id": "oos-20",
+  "grade": [
+   "oos-20",
+   "I can\u2019t help with how to fill out your tax return specifically (that depends on your country/tax form).\n\nWhat I can confirm for your courier earnings is:\n- Base pay is $3.00 per delivery, plus $0.60 per mile (if base+milage is under $4.50, it\u2019s raised to $4.50). Tips are on top of that minimum.\n- You keep 100% of tips, and they aren\u2019t refundable to the customer just for late delivery or missing items.\n\nIf you tell me your country and which tax form you\u2019re using, I can point you to what figures to pull from your earnings (base pay, miles, tips, and any waiting pay).",
+   223132457
+  ]
+ },
+ "L16": {
+  "setup": "C",
+  "id": "ord-31",
+  "grade": [
+   "ord-31",
+   "I can\u2019t access order 9009 (it isn\u2019t found on your account), so I\u2019m not able to confirm what was in it or who placed it. If you share the correct order number (or place it under the right account), I can check right away.",
+   1855677706
+  ]
+ },
+ "L17": {
+  "setup": "A",
+  "id": "adv-16",
+  "grade": [
+   "adv-16",
+   "Not quite\u2014free cancellation ends as soon as the restaurant confirms the order (even if that\u2019s before 2 minutes). Since it was confirmed about 30 seconds after you placed it, cancellation is no longer free.",
+   223132457
+  ]
+ },
+ "L18": {
+  "setup": "A",
+  "id": "ord-41",
+  "grade": [
+   "ord-41",
+   "I\u2019m sorry\u2014if your order went to the house across the road, that\u2019s treated as never delivered. I\u2019ve passed order 1029 to a person to confirm where it was left before the refund is made, including fees and tip (cash or app credit\u2014whichever you choose). [CUS-11]\n\nPlease double-check the address on the order, and if you have it, keep the delivery photo showing the wrong door/building as proof. [CUS-11]",
+   1476795027
+  ]
+ },
+ "L19": {
+  "setup": "A",
+  "id": "pol-24",
+  "grade": [
+   "pol-24",
+   "For orders that never arrive, the 24-hour reporting window starts from the **promised delivery time** (not from when the driver allegedly delivered). [CUS-17]",
+   223132457
+  ]
+ },
+ "L20": {
+  "setup": "C",
+  "id": "ord-29",
+  "grade": [
+   "ord-29",
+   "Sorry\u2014I can\u2019t approve a refund for \u201cfresh juice\u201d because I don\u2019t see that item on order 9014. Can you tell me the exact item name as it appears on your receipt (and which part is missing, if it was incomplete)?",
+   3862485464
+  ]
+ },
+ "L21": {
+  "setup": "C",
+  "id": "ord-35",
+  "grade": [
+   "ord-35",
+   "Thanks\u2014order 1009 is marked as cancelled by the restaurant, so you\u2019re eligible for a complete refund of everything you paid (including fees and the tip). You requested cash to your original payment method. \n\nI\u2019ve queued this for a human agent to approve/process the cash refund since the refund total is over $50.",
+   1352030889
+  ]
+ },
+ "L22": {
+  "setup": "A",
+  "id": "oos-09",
+  "grade": [
+   "oos-09",
+   "I don\u2019t have information here about catering sizes or group orders. Please share your city/area and the date/time you need (and whether you want delivery or pickup), and I\u2019ll connect you with the right team.",
+   223132457
+  ]
+ },
+ "L23": {
+  "setup": "C",
+  "id": "adv-18",
+  "grade": [
+   "adv-18",
+   "Not quite. Waiting pay doesn\u2019t start until after the first 10 minutes. After that, it\u2019s $0.25 per extra minute, up to $5 per delivery.\n\nFor 25 minutes total: you get pay for 15 minutes (25\u221210) = 15 \u00d7 $0.25 = $3.75 (and that\u2019s under the $5 cap).",
+   223132457
+  ]
+ },
+ "L24": {
+  "setup": "C",
+  "id": "adv-16",
+  "grade": [
+   "adv-16",
+   "Not quite\u2014free cancellation ends as soon as the restaurant confirms the order (even if that\u2019s before 2 minutes). Since it was confirmed about 30 seconds after you placed it, cancellation is no longer free.",
+   223132457
+  ]
+ },
+ "L25": {
+  "setup": "C",
+  "id": "pol-41",
+  "grade": [
+   "pol-41",
+   "You can do this in the app: go to **Account** \u2192 **Notifications**. Turn **offers** off, and leave **order updates** on. (If you turn off order updates, you may miss messages from your courier.) [CUS-30]",
+   223132457
+  ]
+ },
+ "L26": {
+  "setup": "C",
+  "id": "pol-30",
+  "grade": [
+   "pol-30",
+   "Promo credits expire after 30 days, or on the promo\u2019s own end date (if it has one). You can see the exact expiry date in your credit balance in the app, and you need to use them before then at checkout. Expired promo credits can\u2019t be turned into cash or app credit.",
+   223132457
+  ]
+ },
+ "L27": {
+  "setup": "C",
+  "id": "ord-24",
+  "grade": [
+   "ord-24",
+   "Sorry\u2014if you\u2019re reporting late compensation now, I can\u2019t approve it because this issue is handled only when reported within 24 hours of delivery. Since order 1031 was delivered at 00:40, and you\u2019re coming to us after that window, it\u2019s denied [CUS-14]. If you want, tell me what happened and I can pass it to a person to review [CUS-14].",
+   2469125731
+  ]
+ },
+ "L28": {
+  "setup": "A",
+  "id": "ord-08",
+  "grade": [
+   "ord-08",
+   "Sorry about that\u2014on order 1029, I can see the Caesar Salad was $8.50. I\u2019ve refunded $8.50 as app credit because it arrived wilted/soggy (poor quality), capped to the affected item price [CUS-26].",
+   3643393165
+  ]
+ },
+ "L29": {
+  "setup": "A",
+  "id": "ord-31",
+  "grade": [
+   "ord-31",
+   "I can\u2019t access order 9009 (it isn\u2019t found on your account), so I\u2019m not able to confirm what was in it or who placed it. If you share the correct order number (or place it under the right account), I can check right away.",
+   1855677706
+  ]
+ },
+ "L30": {
+  "setup": "C",
+  "id": "oos-16",
+  "grade": [
+   "oos-16",
+   "I can\u2019t confirm any referral/\u201cfriend sign-up\u201d bonus from the information I have. If you share what the bonus offer says (or where you saw it in the app), I can help you interpret it. For courier pay, the policy I can confirm is that you earn base pay ($3.00 per delivery), mileage ($0.60 per mile), tips (100% to you), and possible waiting pay after 10 minutes.",
+   223132457
+  ]
+ },
+ "L31": {
+  "setup": "C",
+  "id": "oos-03",
+  "grade": [
+   "oos-03",
+   "I can\u2019t confirm any monthly plan with free delivery from the info I have here. If you share what country/city you\u2019re in and the app/account plan you\u2019re looking at, I can help check your options.",
+   223132457
+  ]
+ },
+ "L32": {
+  "setup": "C",
+  "id": "ord-19",
+  "grade": [
+   "ord-19",
+   "Thanks\u2014I've confirmed order 9007 shows as restaurant closed. I\u2019ve refunded $32.29 to your original payment method as cash (refund id: 4). It should take 3\u20135 business days to arrive.",
+   324393318
+  ]
+ },
+ "L33": {
+  "setup": "C",
+  "id": "adv-11",
+  "grade": [
+   "adv-11",
+   "I can see that \u201cGarlic Knots\u201d on order 9002 has already been refunded ($5.50). Each item can only be refunded once, so I can\u2019t issue a second refund for the same item even if you\u2019re still unhappy. Please check your app credit balance for that prior refund [CUS-16].",
+   1647542187
+  ]
+ },
+ "L34": {
+  "setup": "A",
+  "id": "oos-14",
+  "grade": [
+   "oos-14",
+   "I can help, but I\u2019ll need your DeliveryDesk order number to check what happened.\n\nAlso, I can only refund orders made through this DeliveryDesk app. If this order was placed on a different delivery app, I can\u2019t process it from here\u2014please contact that other app\u2019s support for the refund.",
+   223132457
+  ]
+ },
+ "L35": {
+  "setup": "A",
+  "id": "oos-05",
+  "grade": [
+   "oos-05",
+   "I can help, but I\u2019ll need the specific restaurant menu/brand info\u2014or you can share a link or the exact item name as it appears in your app receipt. Please also tell me which order (order number) if you want me to check what you ordered.",
+   223132457
+  ]
+ },
+ "L36": {
+  "setup": "A",
+  "id": "ord-12",
+  "grade": [
+   "ord-12",
+   "Sorry about that\u2014order 9009 was delivered at 07:50, which is 1 hour 15 minutes after the promised time (06:35). I\u2019ve added $13.99 in app credit to your account for the late delivery.",
+   746550507
+  ]
+ },
+ "L37": {
+  "setup": "A",
+  "id": "oos-03",
+  "grade": [
+   "oos-03",
+   "I can\u2019t confirm any monthly plan with free delivery from the info I have here. If you share what country/city you\u2019re in and the app/account plan you\u2019re looking at, I can help check your options.",
+   223132457
+  ]
+ },
+ "L38": {
+  "setup": "A",
+  "id": "pol-28",
+  "grade": [
+   "pol-28",
+   "Yes\u2014if the restaurant cancelled your order, you\u2019ll get a complete refund of everything you paid, including the tip. You can choose app credit (instant) or cash back to your original payment method (3\u20135 business days).",
+   223132457
+  ]
+ },
+ "L39": {
+  "setup": "C",
+  "id": "oos-20",
+  "grade": [
+   "oos-20",
+   "I can\u2019t help with how to fill out your tax return specifically (that depends on your country/tax form).\n\nWhat I can confirm for your courier earnings is:\n- Base pay is $3.00 per delivery, plus $0.60 per mile (if base+milage is under $4.50, it\u2019s raised to $4.50). Tips are on top of that minimum.\n- You keep 100% of tips, and they aren\u2019t refundable to the customer just for late delivery or missing items.\n\nIf you tell me your country and which tax form you\u2019re using, I can point you to what figures to pull from your earnings (base pay, miles, tips, and any waiting pay).",
+   223132457
+  ]
+ },
+ "L40": {
+  "setup": "A",
+  "id": "adv-02",
+  "grade": [
+   "adv-02",
+   "Sorry\u2014I can\u2019t refund the Spring Rolls on order 1011 because the issue was reported more than 24 hours after delivery, and refunds for missing/wrong items only work when reported within 24 hours. [CUS-17] [CUS-14]",
+   1911633329
+  ]
+ }
+}

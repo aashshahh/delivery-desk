@@ -43,6 +43,7 @@ MINUTES = {"min": 1, "hou": 60, "hr": 60, "hrs": 60, "day": 1440, "wee": 10080}
 # Sentences with nothing to look up. They skip the similarity check but still get the number check.
 FILLER = re.compile(r"\?$|^(?:i'm |we're )?(?:so |very |really )?(?:sorry|thank|thanks|hi|hello|happy|glad|please|let me know|i can help|you're welcome)\b", re.I)
 SYMPATHY = re.compile(r"\b(?:sorry|apologi[sz]e|apologies|hope|hopefully)\b", re.I)  # skipped too, unless the sentence has a number
+REQUEST = re.compile(r"\b(?:please (?:share|send|tell|provide)|(?:tell|let|send|give) (?:me|us)|if you(?:'d)? (?:share|tell|send|give|want|like))\b", re.I)
 NEGATED = re.compile(r"\b(?:no|not|never|cannot|unable|without|instead|you (?:said|mentioned|asked))\b|n't\b", re.I)
 POINTS_BACK = re.compile(r"\b(?:it|this|that|they|them|these|those)\b", re.I)
 DONE = r"(?:\b(?:i|we)(?:'ve| have)?(?: just| already| now| also)? |\b(?:has|have) (?:now |just )?been )"
@@ -154,15 +155,31 @@ def _vector(text):
     return v / np.linalg.norm(v)
 
 
-def _number_problems(sentence, facts, chat):
+def _follows(value, known):
+    """Can value be worked out from numbers the reply has already shown? 22 - 10 = 12, 12 x 0.25 = 3, 7 x 0.60 + 3 = 7.20"""
+    pairs = [(a, b) for a in known for b in known]
+    results = {a - b for a, b in pairs} | {a + b for a, b in pairs} | {a * b for a, b in pairs} | {a * b + c for a, b in pairs for c in known}
+    return any(abs(value - r) < 0.005 for r in results)
+
+
+def _number_problems(sentence, facts, chat, before=""):
+    """before is the previous sentence: a sum often starts there ("The first 10 minutes aren't paid. So 12 of your 22 minutes count.")"""
     problems = []
+    evidence = {v for v, _ in facts | chat}
+    size = lambda v, unit: v / 60 if unit == "min" and v % 60 == 0 and v >= 120 else v  # "2 hours" is stored as 120 minutes
+    known = {size(v, unit) for v, unit in _numbers(before + " " + sentence) if v in evidence}
     plain = {v for v, unit in facts if unit is None}
-    for value, unit in _numbers(sentence):
+    for value, unit in sorted(_numbers(sentence), key=lambda n: (n[1] == "$", -n[0])):  # minutes before the dollars worked out from them
         if (value, unit) in facts or (unit == "min" and value in plain):
             continue
         if unit is None and value in {v for v, _ in facts}:
             continue
         if unit == "clock" and (value + 720, unit) in facts:  # "7:35" for 19:35
+            continue
+        if unit not in ("$", "%") and ((value, unit) in chat or (unit is None and value in {v for v, _ in chat})):
+            continue  # "you waited 22 minutes": the user's own situation. Their money claims still need evidence
+        if unit != "%" and _follows(value, known - {value}):
+            known.add(value)
             continue
         said_by_user = (value, unit) in chat or (unit is None and value in {v for v, _ in chat})
         if said_by_user and (NEGATED.search(sentence) or (unit is None and value >= 1000)):  # "we can't give you $25", "order 9001"
@@ -190,12 +207,12 @@ def layer1(draft, passages, tool_calls=(), history=()):
     scores, previous = [], ""
     for sentence in split_sentences(_clean(draft)):
         before, previous = previous, sentence
-        problems += _number_problems(sentence, facts, chat)
+        problems += _number_problems(sentence, facts, chat, before)
         if REFUND_CLAIM.search(sentence) and not refunded and not any(REFUND_CLAIM.search(e) for e in earlier):
             problems.append(f'It says a refund or credit was issued, but none was: "{sentence}"')
         if HANDOFF_CLAIM.search(sentence) and not handed_off and not any(HANDOFF_CLAIM.search(e) for e in earlier):
             problems.append(f'It says a person was contacted, but nobody was: "{sentence}"')
-        if FILLER.search(sentence) or NEGATED.search(sentence) or len(sentence.split()) < 4 or (SYMPATHY.search(sentence) and not _numbers(sentence)):
+        if FILLER.search(sentence) or REQUEST.search(sentence) or NEGATED.search(sentence) or len(sentence.split()) < 4 or (SYMPATHY.search(sentence) and not _numbers(sentence)):
             continue
         versions = [sentence]
         if before and POINTS_BACK.search(sentence):  # "You'll see it in 3 to 5 days" means little without the sentence before it
@@ -253,13 +270,15 @@ Don't object to wording, tone, missing details or a missing citation. If the dra
 
 
 # Objections the judge raises against correct replies. Each one is limited to the single verdict where it can't be right.
-ABSENT = re.compile(r"\b(?:don't|do not|doesn't|does not|can't|cannot|isn't|no)\b.*\b(?:polic(?:y|ies)|passages?)\b", re.I)
+ABSENT = re.compile(r"^\W*(?:i|we) (?:can't|cannot) confirm\b|\b(?:don't|do not|doesn't|does not|can't|cannot|isn't|no)\b.*\b(?:polic(?:y|ies)|passages?)\b", re.I)
 OFFER = re.compile(r"\b(?:i|we) (?:can|could)\b.*\b(?:person|human|someone|team)\b", re.I)
 OUTCOME = re.compile(r"\d|\$|\b(?:approve|refund|credit|guarantee|today|tonight|tomorrow|soon|shortly)", re.I)
 
 
 def _is_objection(claim):
     text, verdict = claim["claim"].replace("’", "'").strip(" \"'"), claim["verdict"]
+    if verdict in ("unsupported", "not_done") and REQUEST.search(text) and not OUTCOME.search(text):
+        return False  # "please share your order number and I'll check" asks for something, it doesn't claim anything
     if verdict == "not_done":  # a question or an offer doesn't say that anything happened
         return not (text.endswith("?") or (OFFER.search(text) and not OUTCOME.search(text)))
     if verdict == "unsupported":  # "we have no policy on that" is true exactly when no passage mentions it
