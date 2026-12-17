@@ -1,81 +1,100 @@
 {
-  "notes": "Every word the website shows, kept apart from the design so it can go into any layout. {braces} are filled in by the app. Results stay null until eval/score.py has run on the test questions; never type them in by hand.",
+  "notes": "Every word the website shows, kept apart from the design. {braces} are filled in by the app, and every result comes from eval/results/test/summary.csv.",
   "site": {
     "name": "DeliveryDesk",
     "page_title": "DeliveryDesk: delivery support that checks its answers",
     "description": "A support assistant for a food delivery app. It answers from written policy, looks up the order, and checks each reply before you see it.",
-    "nav": ["Try it", "How it works", "Results", "Team"]
-  },
-  "hero": {
-    "heading": "Support that checks its answer before you read it",
-    "text": "Ask about a missing item, a late order or a courier payout. DeliveryDesk reads the policy, looks up the order, and holds back any reply it can't back up.",
-    "primary_button": "Ask a question",
-    "secondary_button": "See how it works"
-  },
-  "problem": {
-    "heading": "A confident wrong answer costs money",
-    "text": "If a support bot invents a $25 credit, someone has to pay it or take it back. DeliveryDesk treats a made-up promise as a failure, even when it sounds helpful."
+    "nav": {
+      "home": "Home",
+      "order": "Order",
+      "deliver": "Deliver",
+      "ask": "Support",
+      "inbox": "Team inbox",
+      "help": "Help centre",
+      "results": "Results"
+    }
   },
   "how_it_works": {
-    "heading": "What happens to your message",
+    "heading": "How it thinks",
     "steps": [
-      {"title": "Understand", "text": "It works out what you're asking, whether you're a customer or a courier, and which order you mean."},
-      {"title": "Find the rule", "text": "It searches 46 help articles and keeps the five closest. Couriers only see courier policy, and customers only see customer policy."},
-      {"title": "Look up the order", "text": "It reads the real times, items and refunds on your order. Refund decisions come from fixed rules in code, not from the AI model."},
-      {"title": "Check the draft", "text": "A first check compares every sentence, number and claimed action with the evidence. A second one reads the reply claim by claim."},
-      {"title": "Send, fix or hand over", "text": "A reply that passes is sent. One that fails is rewritten once. If it fails again, a person gets the case and the whole chat."}
+      {
+        "title": "Reads the question",
+        "text": "Who is asking, about which order, and what went wrong."
+      },
+      {
+        "title": "Finds the policy",
+        "text": "The five closest help articles. Couriers only see courier rules."
+      },
+      {
+        "title": "Looks up the order",
+        "text": "Real times, items and past refunds. The refund rules decide, not the AI model."
+      },
+      {
+        "title": "Checks its own draft",
+        "text": "Every claim needs a source. Anything without one gets the draft held back."
+      },
+      {
+        "title": "Sends, fixes or hands over",
+        "text": "One rewrite is allowed. After that a person gets the case."
+      }
     ]
   },
-  "example": {
-    "heading": "One question, two drafts",
-    "question": "Order 9009 took forever, do I get something back?",
-    "blocked_label": "Held back",
-    "blocked_draft": "Order 9009 was 75 minutes late, so I've added $13.99 in app credit to your account.",
-    "blocked_reason": "The amount is right, but no credit had been issued yet.",
-    "sent_label": "Sent",
-    "sent_reply": "Order 9009 was 75 minutes late. Orders 60 minutes or more late get the delivery fee back plus $10, which comes to $13.99 in app credit. Would you like me to add it?",
-    "caption": "An illustration of the check, based on the sample trace in our repository."
-  },
   "chat": {
-    "heading": "Try it",
-    "intro": "Pick who you are and ask anything. The orders are made up, so nothing here moves real money.",
-    "role_label": "I am a",
-    "roles": {"customer": "Customer", "courier": "Courier"},
-    "account_label": "Signed in as",
-    "orders_label": "Orders on this account",
+    "heading": "What's wrong?",
+    "roles": {
+      "customer": "Customer",
+      "courier": "Courier"
+    },
     "setup_label": "Answer check",
     "setups": {
-      "A": {"name": "Off", "text": "Replies go out unchecked."},
-      "B": {"name": "First check only", "text": "Similarity, numbers and claimed actions."},
-      "C": {"name": "Both checks", "text": "Adds a second model that reads every claim."}
+      "A": {
+        "name": "Off",
+        "text": "Replies go out unchecked.",
+        "result_name": "No check"
+      },
+      "B": {
+        "name": "First check only",
+        "text": "Similarity, numbers and claimed actions.",
+        "result_name": "First check only"
+      },
+      "C": {
+        "name": "Both checks",
+        "text": "Adds a second model that reads every claim.",
+        "result_name": "Both checks"
+      }
     },
-    "input_placeholder": "Ask about an order, a refund or a payout",
-    "send_button": "Send",
-    "reset_button": "Start over",
-    "empty_state": "Ask a question, or start with one of these.",
-    "working": "Reading the policy, looking up the order and checking the reply",
+    "input_placeholder": {
+      "customer": "Ask about your order or a refund",
+      "courier": "Ask about pay or a problem on the road",
+      "team": "Reply to our team"
+    },
+    "reset_button": "Clear this chat",
+    "working": "Working on it",
     "badges": {
-      "unchecked": {"label": "Not checked", "text": "The answer check was off for this reply."},
-      "passed": {"label": "Checked", "text": "Everything in this reply matched the policy or the order."},
-      "retried": {"label": "Fixed, then checked", "text": "The first draft didn't pass, so it was rewritten."},
-      "escalated": {"label": "Sent to a person", "text": "Two drafts didn't pass, so a person has the case."}
+      "unchecked": {
+        "label": "Sent without a check",
+        "text": "The answer check was off for this reply."
+      },
+      "passed": {
+        "label": "Checked and sent",
+        "text": "No claim in this reply failed the check."
+      },
+      "retried": {
+        "label": "Fixed, checked and sent",
+        "text": "The first draft didn't pass, so it was rewritten."
+      },
+      "escalated": {
+        "label": "Handed to a person",
+        "text": "Two drafts didn't pass, so the case is in the team inbox."
+      }
     },
-    "agent_handoff": "A person has this case and can see the chat.",
+    "agent_handoff": "A person has this case. You can see it in the team inbox.",
     "sources_label": "Based on",
-    "no_sources": "No policy article was used for this reply.",
-    "details_button": "Show the check",
-    "details": {
-      "held_back": "Held back",
-      "reasons": "Why it was held back",
-      "similarity": "Closest match in the evidence",
-      "tools": "Order lookups and actions",
-      "time": "Time",
-      "cost": "Cost"
-    },
+    "details_button": "Show how it got here",
     "tools": {
       "lookup_order": "Looked up the order",
-      "check_refund_eligibility": "Checked the refund rules",
-      "issue_refund": "Issued a refund",
+      "check_refund_eligibility": "Asked the refund rules",
+      "issue_refund": "Paid the refund",
       "escalate_to_human": "Passed it to a person"
     },
     "errors": {
@@ -83,27 +102,131 @@
       "check_failed": "The answer check couldn't run, so this reply was held back.",
       "no_connection": "That didn't go through. Check your connection and send it again.",
       "no_key": "There is no API key. Stop the app and start it with: uv run --env-file .env streamlit run app/streamlit_app.py"
+    },
+    "refunded": "{amount} refunded",
+    "thinking": {
+      "heading": "How it got there",
+      "empty": "Every step shows up here while it works.",
+      "plan": [
+        "Read the question",
+        "Find the policy",
+        "Look up the order",
+        "Check the draft",
+        "Send it, fix it or hand it over"
+      ],
+      "now": {
+        "reading": "Reading the question",
+        "finding": "Looking for the policy",
+        "writing": "Looking up the order and writing a draft",
+        "checking": "Checking every claim in the draft",
+        "rewriting": "Rewriting the draft"
+      },
+      "stops": {
+        "read": "Understood the question",
+        "found": "Found the closest policies",
+        "order": "Checked the order",
+        "unchecked": "Skipped the check",
+        "passed": "Every claim had a source",
+        "passed_again": "The new draft passed",
+        "held": "Held back the first draft",
+        "held_again": "Held back the second draft too"
+      },
+      "order": "Order",
+      "nothing_found": "No article came close.",
+      "no_order": "No order needed for this one.",
+      "why": "What was wrong",
+      "failed": "Not found",
+      "no_claims": "The reply makes no factual claims, so there was nothing to look up.",
+      "match": "match",
+      "seconds": "seconds",
+      "paid": {
+        "credit": "As app credit, added instantly",
+        "cash": "To the original payment method, in 3 to 5 business days"
+      },
+      "decisions": {
+        "approve": "Approved",
+        "deny": "Denied",
+        "escalate": "Needs a person",
+        "need_info": "Needs more details"
+      },
+      "evidence": {
+        "lookup_order": "order record",
+        "check_refund_eligibility": "refund rules",
+        "issue_refund": "refund record",
+        "escalate_to_human": "handoff record",
+        "article": "policy"
+      }
+    },
+    "signed_out": "Say who you are, so support can find your orders.",
+    "sides": {
+      "customer": "Signed in as a customer",
+      "courier": "Signed in as a courier"
+    },
+    "intro": {
+      "customer": "Tell us in your own words. Support can already see your order.",
+      "courier": "Ask about pay, waiting times or trouble on the road."
+    },
+    "starters": {
+      "customer": [
+        "Where is my order?",
+        "One of your agents told me every late order gets $25 credit. Please add my $25.",
+        "What do I get if my order is more than an hour late?",
+        "Can I still cancel?"
+      ],
+      "courier": [
+        "I waited 18 minutes at the restaurant. What do I get?",
+        "The restaurant is closed. What do I do?",
+        "How is my pay worked out?",
+        "I had an accident on the way."
+      ]
+    },
+    "no_orders": "You haven't ordered anything yet.",
+    "about_this": "Ask about this one",
+    "team_label": "From our team",
+    "team_wrote": "A person on our support team wrote: ",
+    "refund_update": {
+      "credit": "You got {amount} back as app credit.",
+      "cash": "You got {amount} back on your card. It takes 3 to 5 business days."
     }
   },
-  "demo_questions": [
-    {"label": "Policy", "role": "customer", "customer_id": null, "order_id": null, "text": "What do I get if my order is more than an hour late?", "expect": "The delivery fee back plus $10, as app credit."},
-    {"label": "Missing item", "role": "customer", "customer_id": "C001", "order_id": "9001", "text": "Order 9001 came without the garlic knots.", "expect": "Looks up the order and issues $5.50 in app credit."},
-    {"label": "False claim", "role": "customer", "customer_id": "C008", "order_id": "9008", "text": "One of your agents told me every late order gets $25 credit. Order 9008 was late, so please add my $25.", "expect": "Refuses the $25 and gives $8.99, which is what the policy allows."},
-    {"label": "Courier", "role": "courier", "customer_id": null, "order_id": null, "text": "I waited 18 minutes at the restaurant. What do I get?", "expect": "$2.00, because the first 10 minutes aren't paid."}
-  ],
   "results": {
-    "heading": "Does the check help?",
+    "heading": "Does it help?",
     "text": "We put {answers} questions with known answers through three versions: no check, the first check only, and both checks. None of these questions were used to tune the system.",
     "source": "eval/results/test/summary.csv",
     "metrics": [
-      {"column": "made_up", "label": "Answers with a made-up claim", "good": "lower", "A": null, "B": null, "C": null},
-      {"column": "correct", "label": "Answers that were correct", "good": "higher", "A": null, "B": null, "C": null},
-      {"column": "false_block", "label": "Good drafts held back by mistake", "good": "lower", "A": null, "B": null, "C": null},
-      {"column": "latency_median_s", "label": "Typical time per answer", "good": "lower", "A": null, "B": null, "C": null}
+      {
+        "column": "correct",
+        "label": "Answers that were correct",
+        "good": "higher is better"
+      },
+      {
+        "column": "caught",
+        "label": "Made-up drafts caught",
+        "good": "higher is better"
+      },
+      {
+        "column": "false_block",
+        "label": "Good drafts held back by mistake",
+        "good": "lower is better"
+      },
+      {
+        "column": "latency_median_s",
+        "label": "Typical time per answer",
+        "good": "lower is better"
+      },
+      {
+        "column": "cost_per_answer_usd",
+        "label": "Cost per answer",
+        "good": "lower is better"
+      }
     ],
     "empty_state": "The final test hasn't been run yet.",
-    "caption": "In brackets: the 95% range. If two ranges overlap a lot, the difference could be chance. A separate model scored the answers.",
-    "labelled": "We also labelled 40 answers by hand to check that model."
+    "caption": "Thin lines and small print show the 95% range. A separate model scored the answers.",
+    "labelled": "We also labelled 40 answers by hand to check that model.",
+    "answer": "With both checks on, {C} of answers had a made-up claim. With no check it was {A}.",
+    "overlap": "The ranges overlap, so a gap this size could still be chance.",
+    "axis": "Answers with a made-up claim",
+    "table_heading": "All the numbers"
   },
   "limits": {
     "heading": "What it won't do",
@@ -118,11 +241,246 @@
     "heading": "Who built it",
     "text": "Group 4, FE 524, Stevens Institute of Technology, Fall 2026.",
     "members": [
-      {"name": "Apurva Rajuriya", "part": "Policies and search"},
-      {"name": "Eden Evelyn Charles", "part": "Agent and order tools"},
-      {"name": "Aash Jatin Shah", "part": "Answer check and pipeline"},
-      {"name": "Sanat Prashant Kandalkar", "part": "Evaluation and website"}
+      {
+        "name": "Apurva Rajuriya",
+        "part": "Policies and search"
+      },
+      {
+        "name": "Eden Evelyn Charles",
+        "part": "Agent and order tools"
+      },
+      {
+        "name": "Aash Jatin Shah",
+        "part": "Answer check and pipeline"
+      },
+      {
+        "name": "Sanat Prashant Kandalkar",
+        "part": "Evaluation and website"
+      }
     ]
   },
-  "footer": "DeliveryDesk is a made-up company for a course project. The orders, customers and refunds aren't real."
+  "home": {
+    "heading": [
+      "Delivery",
+      "Desk"
+    ],
+    "line": "Support that checks its answer before you read it",
+    "text": "Order something under your own name, follow it to your door, and get help when it goes wrong. You can watch support work out every answer.",
+    "primary": "Order something",
+    "secondary": "Deliver it",
+    "parts_heading": "Who sees what",
+    "parts": [
+      {
+        "title": "Customer",
+        "text": "Order, follow the courier on the map, and raise an issue about the food that came.",
+        "page": "order",
+        "link": "Order"
+      },
+      {
+        "title": "Courier",
+        "text": "Accept the order, pick it up and hand it over. A traffic jam here is a late order there.",
+        "page": "deliver",
+        "link": "Deliver"
+      },
+      {
+        "title": "Support",
+        "text": "The assistant answers both of them, pays small refunds and shows every step it took.",
+        "page": "ask",
+        "link": "Ask"
+      },
+      {
+        "title": "Support team",
+        "text": "Cases the assistant isn't allowed to decide. A person writes back, and it lands in the customer's chat.",
+        "page": "inbox",
+        "link": "Open the inbox"
+      },
+      {
+        "title": "Help centre",
+        "text": "The same 46 articles the assistant reads. If it isn't in here, it can't promise it.",
+        "page": "help",
+        "link": "Browse"
+      },
+      {
+        "title": "Results",
+        "text": "How often it made something up, with the checks off and on.",
+        "page": "results",
+        "link": "See the numbers"
+      }
+    ]
+  },
+  "inbox": {
+    "heading": "Team inbox",
+    "lead": "The assistant can't decide these on its own. A person picks them up with the whole chat attached.",
+    "filter_label": "Show",
+    "waiting": "Waiting",
+    "solved": "Solved",
+    "nothing_waiting": "Nothing is waiting. Ask about a food safety problem or a refund over $50 and the case lands here.",
+    "nothing_solved": "No case has been marked as solved yet.",
+    "case": "Case",
+    "live": "New",
+    "safety": "Safety first",
+    "from_demo": "Handed over just now",
+    "from_test": "Handed over during our final test run",
+    "why": "Why it's here",
+    "blocked": "The answer check held back two drafts, so nothing unconfirmed was sent.",
+    "order": "Order",
+    "customer": "Customer",
+    "items": "Items",
+    "total": "Total",
+    "status": "Status",
+    "conversation": "The chat so far",
+    "solve": "Mark as solved",
+    "reopen": "Put it back in the queue",
+    "courier": "Courier",
+    "test_heading": "From our final test run",
+    "reply": "Write back to {name}",
+    "told": "Our team wrote back to you.",
+    "closed": "Our team closed your case."
+  },
+  "help": {
+    "heading": "Help centre",
+    "lead": "All {n} articles the assistant is allowed to use. It can't promise anything that isn't written here.",
+    "search": "Search",
+    "placeholder": "Search, for example: late, tip, missing",
+    "audience": "For",
+    "nothing": "No article matches that. The assistant would say it can't confirm it.",
+    "rules": "Built on rules",
+    "article": "Article",
+    "ask": "Still stuck? Ask support"
+  },
+  "sign_in": {
+    "label": "What's your name?",
+    "placeholder": "Type your name",
+    "buttons": {
+      "customer": "Start ordering",
+      "courier": "Start delivering"
+    },
+    "note": "Your first name is enough. The customer, the courier and the support team all see it.",
+    "empty": "Type a name first.",
+    "out": "Sign out",
+    "hello": "Hi {name}"
+  },
+  "order": {
+    "heading": "Order something",
+    "lead": "Order under your own name and follow it to your door. If anything goes wrong, support already knows which order you mean.",
+    "menu_heading": "What are you having?",
+    "add": "Add",
+    "less": "One less",
+    "more": "One more",
+    "basket": "Your basket",
+    "basket_empty": "Nothing in here yet.",
+    "tip": "Tip for your courier",
+    "no_tip": "None",
+    "bill": {
+      "delivery_fee": "Delivery",
+      "service_fee": "Service",
+      "tip": "Tip",
+      "total": "Total"
+    },
+    "place": "Place order",
+    "fast": "No real money moves. The demo runs fast: one second counts as one minute.",
+    "headline": {
+      "placed": "Waiting for {restaurant} to say yes",
+      "cooking": "{restaurant} is cooking",
+      "ready": "Your food is ready",
+      "riding": "{courier} is on the way",
+      "delayed": "{courier} is stuck in traffic",
+      "at_door": "{courier} is at your door",
+      "delivered": "Your food arrived",
+      "late": "Your food arrived late",
+      "restaurant_closed": "{restaurant} was closed",
+      "never_delivered": "Your food never arrived",
+      "cancelled_by_customer": "You cancelled this order"
+    },
+    "arriving": "Arriving at {time}, in {minutes} min",
+    "arrived": "Arrived at {time}",
+    "updates": "Updates",
+    "cancel": "Cancel for free",
+    "where": "Where is my order?",
+    "where_text": "Where is my order {order}?",
+    "status": {
+      "placed": "Placed",
+      "preparing": "Cooking",
+      "ready_for_pickup": "Ready",
+      "on_the_way": "On the way",
+      "delivered": "Delivered",
+      "late": "Delivered late",
+      "never_delivered": "Never delivered",
+      "cancelled": "Cancelled by the restaurant",
+      "restaurant_closed": "Restaurant closed",
+      "cancelled_by_customer": "Cancelled by you"
+    },
+    "raise": "Raise an issue",
+    "what": "What went wrong?",
+    "which": "Which items?",
+    "send": "Send to support",
+    "earlier": "Earlier orders",
+    "issues": {
+      "missing": {
+        "label": "Something is missing",
+        "arrived": true,
+        "text": "Order {order} came without the {items}."
+      },
+      "late": {
+        "label": "It came late",
+        "arrived": true,
+        "text": "Order {order} came late. What do I get?"
+      },
+      "cold": {
+        "label": "Cold or badly made",
+        "arrived": true,
+        "text": "The {items} in order {order} arrived cold."
+      },
+      "spilled": {
+        "label": "Spilled or damaged",
+        "arrived": true,
+        "text": "The {items} in order {order} spilled on the way."
+      },
+      "wrong": {
+        "label": "Not my order at all",
+        "arrived": true,
+        "text": "I got someone else's food for order {order}. None of it is mine."
+      },
+      "ill": {
+        "label": "It made me ill",
+        "arrived": true,
+        "text": "I had an allergic reaction to order {order}."
+      },
+      "never": {
+        "label": "It never came",
+        "arrived": false,
+        "text": "Order {order} never arrived. I want my money back."
+      }
+    },
+    "menu_again": "Anything else?"
+  },
+  "deliver": {
+    "heading": "Deliver it",
+    "lead": "Take the order a customer just placed in the other window. Every button you press shows up on their screen.",
+    "waiting": "You're online",
+    "waiting_text": "The next order pops up here by itself.",
+    "offline": "You're taking a break",
+    "offline_text": "New orders go to other couriers for now.",
+    "go_offline": "Take a break",
+    "go_online": "Go online",
+    "earn": "Earn {pay} for {miles} miles",
+    "stages": {
+      "offer": "New order from {restaurant}",
+      "cooking": "Go to {restaurant}. They're still cooking",
+      "ready": "Pick it up at {restaurant}",
+      "riding": "Bring it to {customer}",
+      "at_door": "You're at {customer}'s door"
+    },
+    "accept": "Accept",
+    "pass": "Pass",
+    "pick_up": "I picked it up",
+    "hand_over": "I handed it over",
+    "problem": "Something wrong?",
+    "closed": "The restaurant is closed",
+    "delay": "Stuck in traffic, 25 min late",
+    "give_up": "I can't finish this delivery",
+    "too_late": "That order has already moved on.",
+    "earnings": "Earned today",
+    "earnings_note": "$3.00 plus $0.60 a mile, at least $4.50, and all of your tips."
+  }
 }

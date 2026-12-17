@@ -24,7 +24,10 @@ See `docs/proposal.pdf` for the full plan.
 | `eval/questions_retrieval.jsonl`, `eval/check_retrieval.py` | 54 everyday questions, at least one per article, and the top 5 hit rate on them |
 | `eval/check_guardrail.py` | Runs the guardrail on `guardrail_drafts.jsonl` (44 drafts for tuning it) and `guardrail_holdout.jsonl` (24 for checking, don't tune on these) |
 | `traces/example.jsonl` | One trace line showing the log format. Real traces stay out of git |
-| `app/streamlit_app.py`, `app/content.json` | The website, and every word on it |
+| `app/streamlit_app.py`, `app/content.json` | The website (home, order, deliver, support, team inbox, help centre, results), and every word on it |
+| `app/world.py` | The live side of the demo: people sign in with their own name, orders move by themselves, couriers press buttons, everyone gets updates |
+| `app/live.py` | Reports each step of the pipeline while it runs, so the chat can show the assistant thinking |
+| `app/ticket.py`, `app/style.css`, `app/static/` | Draws those steps as a route; the look; the fonts, logo and our own illustrations. Design guidance: [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0), [taste-skill](https://github.com/Leonxlnx/taste-skill) and [design-motion-principles](https://github.com/kylezantos/design-motion-principles) (MIT) |
 | `tests/` | Order service, refund policy, agent, knowledge base and guardrail tests (no key needed) |
 | `docs/` | Assignment sheet, proposal, rulebook draft |
 
@@ -103,7 +106,7 @@ uv run pytest
 uv run --env-file .env python scripts/run_agent_cases.py   # 16 edge cases through the real agent (needs the key)
 uv run --env-file .env python scripts/run_agent_cases.py C # the same cases through the whole pipeline in setup C
 uv run python eval/check_guardrail.py                      # Layer 1 on the test drafts; --judge adds Layer 2, --compare tries two judge models (both need the key)
-uv run --env-file .env streamlit run app/streamlit_app.py  # the website. It starts its own order service on a throwaway database
+uv run --env-file .env streamlit run app/streamlit_app.py  # the website. It starts its own order service on a throwaway database. Open it in two windows to show the customer and the courier
 uv run uvicorn src.order_api:app                                      # terminal 1
 uv run --env-file .env python -m src.pipeline "Order 9001 came without the garlic knots." --setup C   # terminal 2
 ```

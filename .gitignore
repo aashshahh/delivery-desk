@@ -7,3 +7,5 @@ __pycache__/
 chroma/
 traces/*
 !traces/example.jsonl
+.agents/
+.claude/
