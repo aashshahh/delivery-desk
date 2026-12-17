@@ -12,6 +12,7 @@ dependencies = [
     "pytest",
     "chromadb",
     "tokenizers<1",  # chromadb's local MiniLM model breaks on tokenizers 1.0
+    "matplotlib",
 ]
 
 [tool.pytest.ini_options]

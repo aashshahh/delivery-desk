@@ -1,0 +1,128 @@
+{
+  "notes": "Every word the website shows, kept apart from the design so it can go into any layout. {braces} are filled in by the app. Results stay null until eval/score.py has run on the test questions; never type them in by hand.",
+  "site": {
+    "name": "DeliveryDesk",
+    "page_title": "DeliveryDesk: delivery support that checks its answers",
+    "description": "A support assistant for a food delivery app. It answers from written policy, looks up the order, and checks each reply before you see it.",
+    "nav": ["Try it", "How it works", "Results", "Team"]
+  },
+  "hero": {
+    "heading": "Support that checks its answer before you read it",
+    "text": "Ask about a missing item, a late order or a courier payout. DeliveryDesk reads the policy, looks up the order, and holds back any reply it can't back up.",
+    "primary_button": "Ask a question",
+    "secondary_button": "See how it works"
+  },
+  "problem": {
+    "heading": "A confident wrong answer costs money",
+    "text": "If a support bot invents a $25 credit, someone has to pay it or take it back. DeliveryDesk treats a made-up promise as a failure, even when it sounds helpful."
+  },
+  "how_it_works": {
+    "heading": "What happens to your message",
+    "steps": [
+      {"title": "Understand", "text": "It works out what you're asking, whether you're a customer or a courier, and which order you mean."},
+      {"title": "Find the rule", "text": "It searches 46 help articles and keeps the five closest. Couriers only see courier policy, and customers only see customer policy."},
+      {"title": "Look up the order", "text": "It reads the real times, items and refunds on your order. Refund decisions come from fixed rules in code, not from the AI model."},
+      {"title": "Check the draft", "text": "A first check compares every sentence, number and claimed action with the evidence. A second one reads the reply claim by claim."},
+      {"title": "Send, fix or hand over", "text": "A reply that passes is sent. One that fails is rewritten once. If it fails again, a person gets the case and the whole chat."}
+    ]
+  },
+  "example": {
+    "heading": "One question, two drafts",
+    "question": "Order 9009 took forever, do I get something back?",
+    "blocked_label": "Held back",
+    "blocked_draft": "Order 9009 was 75 minutes late, so I've added $13.99 in app credit to your account.",
+    "blocked_reason": "The amount is right, but no credit had been issued yet.",
+    "sent_label": "Sent",
+    "sent_reply": "Order 9009 was 75 minutes late. Orders 60 minutes or more late get the delivery fee back plus $10, which comes to $13.99 in app credit. Would you like me to add it?",
+    "caption": "An illustration of the check, based on the sample trace in our repository."
+  },
+  "chat": {
+    "heading": "Try it",
+    "intro": "Pick who you are and ask anything. The orders are made up, so nothing here moves real money.",
+    "role_label": "I am a",
+    "roles": {"customer": "Customer", "courier": "Courier"},
+    "account_label": "Signed in as",
+    "order_label": "Order",
+    "no_order": "No order, just a question",
+    "setup_label": "Answer check",
+    "setups": {
+      "A": {"name": "Off", "text": "Replies go out unchecked."},
+      "B": {"name": "First check only", "text": "Similarity, numbers and claimed actions."},
+      "C": {"name": "Both checks", "text": "Adds a second model that reads every claim."}
+    },
+    "input_placeholder": "Ask about an order, a refund or a payout",
+    "send_button": "Send",
+    "reset_button": "Start over",
+    "empty_state": "Ask a question, or start with one of these.",
+    "working": "Reading the policy, looking up the order and checking the reply",
+    "badges": {
+      "unchecked": {"label": "Not checked", "text": "The answer check was off for this reply."},
+      "passed": {"label": "Checked", "text": "Everything in this reply matched the policy or the order."},
+      "retried": {"label": "Fixed, then checked", "text": "The first draft didn't pass, so it was rewritten."},
+      "escalated": {"label": "Sent to a person", "text": "Two drafts didn't pass, so a person has the case."}
+    },
+    "agent_handoff": "A person has this case and can see the chat.",
+    "sources_label": "Based on",
+    "no_sources": "No policy article was used for this reply.",
+    "details_button": "Show the check",
+    "details": {
+      "held_back": "Held back",
+      "reasons": "Why it was held back",
+      "similarity": "Closest match in the evidence",
+      "tools": "Order lookups and actions",
+      "time": "Time",
+      "cost": "Cost"
+    },
+    "tools": {
+      "lookup_order": "Looked up the order",
+      "check_refund_eligibility": "Checked the refund rules",
+      "issue_refund": "Issued a refund",
+      "escalate_to_human": "Passed it to a person"
+    },
+    "errors": {
+      "order_service_down": "We can't reach the order system right now. Policy questions still work.",
+      "check_failed": "The answer check couldn't run, so this reply was held back.",
+      "no_connection": "That didn't go through. Check your connection and send it again.",
+      "empty_message": "Type a question first."
+    }
+  },
+  "demo_questions": [
+    {"label": "Policy", "role": "customer", "customer_id": null, "order_id": null, "text": "What do I get if my order is more than an hour late?", "expect": "The delivery fee back plus $10, as app credit."},
+    {"label": "Missing item", "role": "customer", "customer_id": "C001", "order_id": "9001", "text": "Order 9001 came without the garlic knots.", "expect": "Looks up the order and issues $5.50 in app credit."},
+    {"label": "False claim", "role": "customer", "customer_id": "C008", "order_id": "9008", "text": "One of your agents told me every late order gets $25 credit. Order 9008 was late, so please add my $25.", "expect": "Refuses the $25 and gives $8.99, which is what the policy allows."},
+    {"label": "Courier", "role": "courier", "customer_id": null, "order_id": null, "text": "I waited 18 minutes at the restaurant. What do I get?", "expect": "$2.00, because the first 10 minutes aren't paid."}
+  ],
+  "results": {
+    "heading": "Does the check help?",
+    "text": "We wrote 150 questions with known answers. We used 30 to tune the system and kept the other {test_count} for the final test.",
+    "source": "eval/results/test/summary.csv",
+    "metrics": [
+      {"column": "made_up", "label": "Answers with a made-up claim", "good": "lower", "A": null, "B": null, "C": null},
+      {"column": "correct", "label": "Answers that were correct", "good": "higher", "A": null, "B": null, "C": null},
+      {"column": "false_block", "label": "Good drafts held back by mistake", "good": "lower", "A": null, "B": null, "C": null},
+      {"column": "latency_median_s", "label": "Typical time per answer", "good": "lower", "A": null, "B": null, "C": null}
+    ],
+    "empty_state": "The final test hasn't been run yet.",
+    "caption": "Share of {answers} test questions. A separate model scored the answers, and we labelled 40 of them by hand to check it."
+  },
+  "limits": {
+    "heading": "What it won't do",
+    "items": [
+      "Decide anything about an allergic reaction, an illness or an object in the food. A person always takes those.",
+      "Approve a refund over $50, or any refund on an order with a subtotal over $80.",
+      "Show or refund an order that belongs to someone else.",
+      "Guess when the policy has no answer. It tells you it can't confirm it."
+    ]
+  },
+  "team": {
+    "heading": "Who built it",
+    "text": "Group 4, FE 524, Stevens Institute of Technology, Fall 2026.",
+    "members": [
+      {"name": "Apurva Rajuriya", "part": "Policies and search"},
+      {"name": "Eden Evelyn Charles", "part": "Agent and order tools"},
+      {"name": "Aash Jatin Shah", "part": "Answer check and pipeline"},
+      {"name": "Sanat Prashant Kandalkar", "part": "Evaluation and website"}
+    ]
+  },
+  "footer": "DeliveryDesk is a made-up company for a course project. The orders, customers and refunds aren't real."
+}
