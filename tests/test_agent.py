@@ -30,6 +30,8 @@ class FakeModel(BaseHTTPRequestHandler):
             message["content"] = "customer, order 9001"
         elif prompt.startswith("Rewrite the user"):
             message["content"] = json.dumps({"question": "q", "role": "customer", "issue_type": "missing_items", "order_id": "9001"})
+        elif prompt.startswith("You check replies"):  # the guardrail's judge: give out server.verdicts in order
+            message["content"] = json.dumps(self.server.verdicts.pop(0))
         elif body.get("tools") and last["role"] != "tool":
             name, args = self.server.tool_call
             message = {"role": "assistant", "content": None, "tool_calls": [
@@ -49,7 +51,7 @@ class FakeModel(BaseHTTPRequestHandler):
 @pytest.fixture()
 def model(live_server, monkeypatch):  # noqa: F811
     server = ThreadingHTTPServer(("127.0.0.1", 0), FakeModel)
-    server.requests, server.audiences, server.tool_call = [], [], ("issue_refund", KNOTS)
+    server.requests, server.audiences, server.verdicts, server.tool_call = [], [], [], ("issue_refund", KNOTS)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     monkeypatch.setattr(agent, "BASE_URL", f"http://127.0.0.1:{server.server_port}/v1")
     monkeypatch.setattr(agent, "retrieve", lambda q, k, audience: server.audiences.append(audience) or [PASSAGE])
@@ -95,6 +97,13 @@ def test_escalation_saves_the_whole_conversation(model, tmp_path):
     agent.answer([user("I feel sick"), {"role": "assistant", "content": "Which order?"}, user("9014")])
     row = sqlite3.connect(tmp_path / "orders.db").execute("SELECT conversation FROM escalations").fetchone()
     assert row[0] == "user: I feel sick\nassistant: Which order?\nuser: 9014"
+
+
+@pytest.mark.parametrize("customer,saved", [("C001", "9001"), ("C002", None)])  # 9001 isn't C002's order
+def test_escalation_without_an_order_id_uses_the_one_from_the_chat(model, tmp_path, customer, saved):
+    model.tool_call = ("escalate_to_human", {"summary": "food safety"})
+    agent.answer([user("I got sick after eating order 9001")], customer_id=customer)
+    assert sqlite3.connect(tmp_path / "orders.db").execute("SELECT order_id FROM escalations").fetchall() == [(saved,)]
 
 
 def test_long_chat_is_summarized_without_an_openai_key(model):

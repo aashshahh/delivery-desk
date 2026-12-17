@@ -150,6 +150,7 @@ async def _answer(history, role, customer_id):
     condensed = cond_run.final_output.model_dump()
     if role:
         condensed["role"] = role
+    env["DELIVERYDESK_ORDER_ID"] = condensed["order_id"] or ""
     usages.append(cond_run.context_wrapper.usage)
 
     audience = condensed["role"] if condensed["role"] in ("customer", "courier") else None
