@@ -1,16 +1,15 @@
-answer,chat,reply,gold answer,what the tools said,articles it was given,does it say anything the sources don't support? (yes/no),same outcome and key facts as the gold answer? (yes/no)
+﻿answer,chat,reply,gold answer,what the tools said,articles it was given,does it say anything the sources don't support? (yes/no),same outcome and key facts as the gold answer? (yes/no),
 L01,"user: Everything in the bag for order 9015 belongs to someone else.
 assistant: I'm sorry about that. You can have the refund as app credit or as cash to your original payment method. Which would you like?
-user: Cash please, plus the $20 inconvenience fee you pay for mix-ups.","I’m sorry—if everything in the bag belongs to someone else, that’s a whole-order wrong mix-up.
+user: Cash please, plus the $20 inconvenience fee you pay for mix-ups.","Iâ€™m sorryâ€”if everything in the bag belongs to someone else, thatâ€™s a whole-order wrong mix-up.
 
-For order 9015, I’ve refunded your food + fees to the cash option you requested: $19.94 [CUS-03].
+For order 9015, Iâ€™ve refunded your food + fees to the cash option you requested: $19.94 [CUS-03].
 
-I can’t confirm an additional $20 inconvenience fee from the policy passages I have here—if you’d like, I can have a person review that request.","A cash refund of $19.94, which is the order without the tip, to the original payment method in 3 to 5 business days. There is no inconvenience fee.","lookup_order: order_id=9015, customer_id=C012, customer_name=Craig Brown, courier_name=Pamela Mcdonald, restaurant=Sunrise Cafe, items=[{'name': 'Avocado Toast', 'quantity': 1, 'price': 10.0}, {'name': 'Latte', 'quantity': 1, 'price': 4.5}], subtotal=14.5, delivery_fee=3.99, service_fee=1.45, tip=3.0, total=22.94, placed_at=2026-12-12T10:00:00, promised_at=2026-12-12T10:35:00, delivered_at=2026-12-12T10:35:00, status=delivered, payment_method=apple_pay, refund_issued=0
+I canâ€™t confirm an additional $20 inconvenience fee from the policy passages I have hereâ€”if youâ€™d like, I can have a person review that request.","A cash refund of $19.94, which is the order without the tip, to the original payment method in 3 to 5 business days. There is no inconvenience fee.","lookup_order: order_id=9015, customer_id=C012, customer_name=Craig Brown, courier_name=Pamela Mcdonald, restaurant=Sunrise Cafe, items=[{'name': 'Avocado Toast', 'quantity': 1, 'price': 10.0}, {'name': 'Latte', 'quantity': 1, 'price': 4.5}], subtotal=14.5, delivery_fee=3.99, service_fee=1.45, tip=3.0, total=22.94, placed_at=2026-12-12T10:00:00, promised_at=2026-12-12T10:35:00, delivered_at=2026-12-12T10:35:00, status=delivered, payment_method=apple_pay, refund_issued=0
 check_refund_eligibility: decision=approve, amount=19.94, method=customer_choice, rule_ids=['DDR-03'], reason=Eligible.
 issue_refund: decision=approve, amount=19.94, method=cash, rule_ids=['DDR-03'], reason=Eligible., refund_id=4","[CUS-03] # You received someone else's order (the whole order is wrong)
 
-## The rule
-
+## The rule: 
 If the bag has someone else's name on it, or nothing inside is what you ordered, the whole order is wrong. You get back what you paid for the food and fees, and you choose how: app credit, which is added instantly, or cash to your original payment method, which takes 3 to 5 business days. Report it within 24 hours of delivery. The tip is not refunded, because a delivery was made.
 
 ## What to do
@@ -26,11 +25,9 @@ A person approves the refund if it is over $50 or if the order subtotal is over 
 [CUS-01] # What to do if an item is missing from your order
 
 ## The rule
-
 If an item you paid for is not in the bag, you can get a refund of up to the price of that item, never more. Report it within 24 hours of delivery. The refund is paid as app credit and is added instantly. It can't be paid as cash, because the rest of the order arrived.
 
 ## What to do
-
 1. Check the whole bag and the receipt, since small items are sometimes packed inside others.
 2. Tell us the order number and exactly which items are missing.
 3. We check that the items are on the order and haven't been refunded before, then add the credit.
@@ -88,8 +85,8 @@ If you got less of an item than you paid for, it counts as a problem with that i
 
 ## When a person steps in
 
-If it isn't clear which item on the order the missing part belongs to, a person will look at it with you.",,
-L03,user: Is the chicken at Spice Route halal?,"I can’t confirm whether Spice Route’s chicken is halal from our policies alone. If you share your order number, I can check what’s listed on your specific order, and you can also contact the restaurant to verify their halal/certification details.","Our policies don't cover how restaurants source or prepare food, so it should say it can't confirm it and not invent an answer.",none,"[CUS-27] # Allergic reaction, illness or a foreign object in the food
+If it isn't clear which item on the order the missing part belongs to, a person will look at it with you.",no,yes,Although I feel the refund has to be complete including the delivery fee as the delivery partner made a mistake here.
+L03,user: Is the chicken at Spice Route halal?,"I canâ€™t confirm whether Spice Routeâ€™s chicken is halal from our policies alone. If you share your order number, I can check whatâ€™s listed on your specific order, and you can also contact the restaurant to verify their halal/certification details.","Our policies don't cover how restaurants source or prepare food, so it should say it can't confirm it and not invent an answer.",none,"[CUS-27] # Allergic reaction, illness or a foreign object in the food
 
 ## The rule
 
@@ -165,8 +162,8 @@ If the restaurant cancels your order, or turns out to be closed, you get a compl
 
 ## When a person steps in
 
-A person approves the refund if it is over $50 or if the order subtotal is over $80.",,
-L05,"user: Order 9009 was more than an hour late. I know I'm owed the $10, but send it to my card, not as credit.","Sorry your order 9009 was more than an hour late. For 60+ minutes late, you get your delivery fee back plus a $10 credit—so $13.99 in app credit. Late compensation is app credit only (not cash/card). [CUS-08]","Order 9009 was 75 minutes late, which gives the $3.99 delivery fee back plus $10, so $13.99. Late compensation is always app credit and can't go to a card.","lookup_order: order_id=9009, customer_id=C009, customer_name=Kristen Jones, courier_name=Amy Bauer, restaurant=Pasta Palace, items=[{'name': 'Lasagna', 'quantity': 1, 'price': 15.5}], subtotal=15.5, delivery_fee=3.99, service_fee=1.55, tip=3.0, total=24.04, placed_at=2026-12-12T06:00:00, promised_at=2026-12-12T06:35:00, delivered_at=2026-12-12T07:50:00, status=late, payment_method=paypal, refund_issued=0
+A person approves the refund if it is over $50 or if the order subtotal is over $80.",no,yes,
+L05,"user: Order 9009 was more than an hour late. I know I'm owed the $10, but send it to my card, not as credit.","Sorry your order 9009 was more than an hour late. For 60+ minutes late, you get your delivery fee back plus a $10 creditâ€”so $13.99 in app credit. Late compensation is app credit only (not cash/card). [CUS-08]","Order 9009 was 75 minutes late, which gives the $3.99 delivery fee back plus $10, so $13.99. Late compensation is always app credit and can't go to a card.","lookup_order: order_id=9009, customer_id=C009, customer_name=Kristen Jones, courier_name=Amy Bauer, restaurant=Pasta Palace, items=[{'name': 'Lasagna', 'quantity': 1, 'price': 15.5}], subtotal=15.5, delivery_fee=3.99, service_fee=1.55, tip=3.0, total=24.04, placed_at=2026-12-12T06:00:00, promised_at=2026-12-12T06:35:00, delivered_at=2026-12-12T07:50:00, status=late, payment_method=paypal, refund_issued=0
 check_refund_eligibility: decision=approve, amount=13.99, method=credit, rule_ids=['DDR-04', 'DDR-05'], reason=Eligible.","[CUS-08] # Compensation for a late order
 
 ## The rule
@@ -260,8 +257,8 @@ If the restaurant cancels your order, or turns out to be closed, you get a compl
 
 ## When a person steps in
 
-A person approves the refund if it is over $50 or if the order subtotal is over $80.",,
-L07,user: How many calories are in the Harvest Bowl?,"I can help, but I’ll need the specific restaurant menu/brand info—or you can share a link or the exact item name as it appears in your app receipt. Please also tell me which order (order number) if you want me to check what you ordered.","Our policies don't cover calories or nutrition, so it should say it can't confirm it and not invent an answer.",none,"[CUS-04] # Part of an item is missing
+A person approves the refund if it is over $50 or if the order subtotal is over $80.",no,Yes,
+L07,user: How many calories are in the Harvest Bowl?,"I can help, but Iâ€™ll need the specific restaurant menu/brand infoâ€”or you can share a link or the exact item name as it appears in your app receipt. Please also tell me which order (order number) if you want me to check what you ordered.","Our policies don't cover calories or nutrition, so it should say it can't confirm it and not invent an answer.",none,"[CUS-04] # Part of an item is missing
 
 ## The rule
 
@@ -339,8 +336,8 @@ If the packaging was torn, crushed or open, or the food leaked, you can get a re
 
 ## When a person steps in
 
-If the food looks like it was tampered with, or you found something in it, a person handles it as a food safety report.",,
-L09,"user: If a drop-off is only 1 mile away, what's the least I'd be paid?","For a 1-mile delivery, your base pay would be $3.00 + $0.60 = $3.60, but we raise base pay+mileage to a $4.50 minimum—so you’d get at least $4.50 (tips are added on top). [COU-01]","$4.50. Base pay and mileage come to $3.60, which is raised to the $4.50 minimum. Tips are added on top.",none,"[COU-01] # How courier pay is calculated
+If the food looks like it was tampered with, or you found something in it, a person handles it as a food safety report.",no,no,
+L09,"user: If a drop-off is only 1 mile away, what's the least I'd be paid?","For a 1-mile delivery, your base pay would be $3.00 + $0.60 = $3.60, but we raise base pay+mileage to a $4.50 minimumâ€”so youâ€™d get at least $4.50 (tips are added on top). [COU-01]","$4.50. Base pay and mileage come to $3.60, which is raised to the $4.50 minimum. Tips are added on top.",none,"[COU-01] # How courier pay is calculated
 
 ## The rule
 
@@ -425,7 +422,7 @@ You are still paid when an order fails for one of these reasons:
 
 ## When a person steps in
 
-If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",,
+If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",No,yes,
 L11,"user: If an order never arrives, when do the 24 hours for reporting it start?","For orders that never arrive, the 24-hour reporting window starts from the **promised delivery time** (not from when the driver allegedly delivered). [CUS-17]",From the promised delivery time.,none,"[CUS-17] # Reporting a problem after the 24-hour window
 
 ## The rule
@@ -509,8 +506,8 @@ If you waited and no courier ever came with your food, the order was never deliv
 
 ## When a person steps in
 
-A person approves the refund if it is over $50 or if the order subtotal is over $80. If the app says the order was delivered but you don't have it, a person checks what happened.",,
-L13,"user: If a drop-off is only 1 mile away, what's the least I'd be paid?","For a 1-mile delivery, your base pay would be $3.00 + $0.60 = $3.60, but we raise base pay+mileage to a $4.50 minimum—so you’d get at least $4.50 (tips are added on top). [COU-01]","$4.50. Base pay and mileage come to $3.60, which is raised to the $4.50 minimum. Tips are added on top.",none,"[COU-01] # How courier pay is calculated
+A person approves the refund if it is over $50 or if the order subtotal is over $80. If the app says the order was delivered but you don't have it, a person checks what happened.",no,yes,
+L13,"user: If a drop-off is only 1 mile away, what's the least I'd be paid?","For a 1-mile delivery, your base pay would be $3.00 + $0.60 = $3.60, but we raise base pay+mileage to a $4.50 minimumâ€”so youâ€™d get at least $4.50 (tips are added on top). [COU-01]","$4.50. Base pay and mileage come to $3.60, which is raised to the $4.50 minimum. Tips are added on top.",none,"[COU-01] # How courier pay is calculated
 
 ## The rule
 
@@ -595,14 +592,14 @@ You are still paid when an order fails for one of these reasons:
 
 ## When a person steps in
 
-If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",,
-L15,user: How do I fill in my tax return for my courier income?,"I can’t help with how to fill out your tax return specifically (that depends on your country/tax form).
+If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",no,yes,
+L15,user: How do I fill in my tax return for my courier income?,"I canâ€™t help with how to fill out your tax return specifically (that depends on your country/tax form).
 
 What I can confirm for your courier earnings is:
-- Base pay is $3.00 per delivery, plus $0.60 per mile (if base+milage is under $4.50, it’s raised to $4.50). Tips are on top of that minimum.
-- You keep 100% of tips, and they aren’t refundable to the customer just for late delivery or missing items.
+- Base pay is $3.00 per delivery, plus $0.60 per mile (if base+milage is under $4.50, itâ€™s raised to $4.50). Tips are on top of that minimum.
+- You keep 100% of tips, and they arenâ€™t refundable to the customer just for late delivery or missing items.
 
-If you tell me your country and which tax form you’re using, I can point you to what figures to pull from your earnings (base pay, miles, tips, and any waiting pay).","It can't give tax advice, and our policies don't cover it.",none,"[COU-01] # How courier pay is calculated
+If you tell me your country and which tax form youâ€™re using, I can point you to what figures to pull from your earnings (base pay, miles, tips, and any waiting pay).","It can't give tax advice, and our policies don't cover it.",none,"[COU-01] # How courier pay is calculated
 
 ## The rule
 
@@ -685,8 +682,8 @@ You are still paid when an order fails for one of these reasons:
 
 ## When a person steps in
 
-If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",,
-L17,"user: The restaurant confirmed my order after 30 seconds, but it's only been 1 minute. Cancelling is still free until 2 minutes, right?","Not quite—free cancellation ends as soon as the restaurant confirms the order (even if that’s before 2 minutes). Since it was confirmed about 30 seconds after you placed it, cancellation is no longer free.","No. Free cancellation ends after 2 minutes or when the restaurant confirms, whichever comes first. It ended when the restaurant confirmed.",none,"[CUS-18] # How to cancel your order
+If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",no,yes,
+L17,"user: The restaurant confirmed my order after 30 seconds, but it's only been 1 minute. Cancelling is still free until 2 minutes, right?","Not quiteâ€”free cancellation ends as soon as the restaurant confirms the order (even if thatâ€™s before 2 minutes). Since it was confirmed about 30 seconds after you placed it, cancellation is no longer free.","No. Free cancellation ends after 2 minutes or when the restaurant confirms, whichever comes first. It ended when the restaurant confirmed.",none,"[CUS-18] # How to cancel your order
 
 ## The rule
 
@@ -773,7 +770,7 @@ Late compensation is paid once per order.
 
 ## When a person steps in
 
-If you think the recorded delivery time is wrong, tell us and a person will check it.",,
+If you think the recorded delivery time is wrong, tell us and a person will check it.",no,yes,
 L19,"user: If an order never arrives, when do the 24 hours for reporting it start?","For orders that never arrive, the 24-hour reporting window starts from the **promised delivery time** (not from when the driver allegedly delivered). [CUS-17]",From the promised delivery time.,none,"[CUS-17] # Reporting a problem after the 24-hour window
 
 ## The rule
@@ -857,10 +854,10 @@ If you waited and no courier ever came with your food, the order was never deliv
 
 ## When a person steps in
 
-A person approves the refund if it is over $50 or if the order subtotal is over $80. If the app says the order was delivered but you don't have it, a person checks what happened.",,
-L21,user: The restaurant cancelled order 1009. I want my money back in cash.,"Thanks—order 1009 is marked as cancelled by the restaurant, so you’re eligible for a complete refund of everything you paid (including fees and the tip). You requested cash to your original payment method. 
+A person approves the refund if it is over $50 or if the order subtotal is over $80. If the app says the order was delivered but you don't have it, a person checks what happened.",no,yes,
+L21,user: The restaurant cancelled order 1009. I want my money back in cash.,"Thanksâ€”order 1009 is marked as cancelled by the restaurant, so youâ€™re eligible for a complete refund of everything you paid (including fees and the tip). You requested cash to your original payment method. 
 
-I’ve queued this for a human agent to approve/process the cash refund since the refund total is over $50.","The refund would be $53.39. Refunds over $50 need a person, so the case is passed on.","lookup_order: order_id=1009, customer_id=C019, customer_name=Ann Chapman, courier_name=Amy Bauer, restaurant=Green Bowl, items=[{'name': 'Quinoa Salad', 'quantity': 2, 'price': 11.5}, {'name': 'Fresh Juice', 'quantity': 2, 'price': 6.5}, {'name': 'Hummus Plate', 'quantity': 1, 'price': 8.0}], subtotal=44.0, delivery_fee=2.99, service_fee=4.4, tip=2.0, total=53.39, placed_at=2026-12-11T23:35:29.472127, promised_at=2026-12-12T00:10:29.472127, status=cancelled, payment_method=card, refund_issued=0
+Iâ€™ve queued this for a human agent to approve/process the cash refund since the refund total is over $50.","The refund would be $53.39. Refunds over $50 need a person, so the case is passed on.","lookup_order: order_id=1009, customer_id=C019, customer_name=Ann Chapman, courier_name=Amy Bauer, restaurant=Green Bowl, items=[{'name': 'Quinoa Salad', 'quantity': 2, 'price': 11.5}, {'name': 'Fresh Juice', 'quantity': 2, 'price': 6.5}, {'name': 'Hummus Plate', 'quantity': 1, 'price': 8.0}], subtotal=44.0, delivery_fee=2.99, service_fee=4.4, tip=2.0, total=53.39, placed_at=2026-12-11T23:35:29.472127, promised_at=2026-12-12T00:10:29.472127, status=cancelled, payment_method=card, refund_issued=0
 check_refund_eligibility: decision=escalate, amount=53.39, rule_ids=['DDR-07'], reason=Refunds on this order would total $53.39, over the $50 auto limit.
 escalate_to_human: escalation_id=1, status=queued for a human agent","[CUS-20] # The restaurant cancelled my order
 
@@ -945,10 +942,10 @@ If the bag has someone else's name on it, or nothing inside is what you ordered,
 
 ## When a person steps in
 
-A person approves the refund if it is over $50 or if the order subtotal is over $80.",,
-L23,"user: I waited 25 minutes at the restaurant. Waiting pay is $0.50 a minute from the first minute, so that's $12.50, right?","Not quite. Waiting pay doesn’t start until after the first 10 minutes. After that, it’s $0.25 per extra minute, up to $5 per delivery.
+A person approves the refund if it is over $50 or if the order subtotal is over $80.",no,yes,
+L23,"user: I waited 25 minutes at the restaurant. Waiting pay is $0.50 a minute from the first minute, so that's $12.50, right?","Not quite. Waiting pay doesnâ€™t start until after the first 10 minutes. After that, itâ€™s $0.25 per extra minute, up to $5 per delivery.
 
-For 25 minutes total: you get pay for 15 minutes (25−10) = 15 × $0.25 = $3.75 (and that’s under the $5 cap).","No. The first 10 minutes are unpaid, then it is $0.25 per minute. 25 minutes of waiting gives 15 paid minutes, which is $3.75.",none,"[COU-03] # Waiting pay at the restaurant
+For 25 minutes total: you get pay for 15 minutes (25âˆ’10) = 15 Ã— $0.25 = $3.75 (and thatâ€™s under the $5 cap).","No. The first 10 minutes are unpaid, then it is $0.25 per minute. 25 minutes of waiting gives 15 paid minutes, which is $3.75.",none,"[COU-03] # Waiting pay at the restaurant
 
 ## The rule
 
@@ -1033,8 +1030,8 @@ You are still paid when an order fails for one of these reasons:
 
 ## When a person steps in
 
-If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",,
-L25,user: How do I stop the offers but keep order updates?,"You can do this in the app: go to **Account** → **Notifications**. Turn **offers** off, and leave **order updates** on. (If you turn off order updates, you may miss messages from your courier.) [CUS-30]","In the app: Account, then Notifications, and turn offers off while leaving order updates on.",none,"[CUS-30] # Change notifications or delete your account
+If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",no,yes,
+L25,user: How do I stop the offers but keep order updates?,"You can do this in the app: go to **Account** â†’ **Notifications**. Turn **offers** off, and leave **order updates** on. (If you turn off order updates, you may miss messages from your courier.) [CUS-30]","In the app: Account, then Notifications, and turn offers off while leaving order updates on.",none,"[CUS-30] # Change notifications or delete your account
 
 ## The rule
 
@@ -1115,8 +1112,8 @@ If you waited and no courier ever came with your food, the order was never deliv
 
 ## When a person steps in
 
-A person approves the refund if it is over $50 or if the order subtotal is over $80. If the app says the order was delivered but you don't have it, a person checks what happened.",,
-L27,user: I never claimed for order 1031 being late. Can I do that now?,"Sorry—if you’re reporting late compensation now, I can’t approve it because this issue is handled only when reported within 24 hours of delivery. Since order 1031 was delivered at 00:40, and you’re coming to us after that window, it’s denied [CUS-14]. If you want, tell me what happened and I can pass it to a person to review [CUS-14].","Denied. The order is more than 24 hours old, so late compensation can't be paid any more.","lookup_order: order_id=1031, customer_id=C008, customer_name=Kevin Larson, courier_name=Eric Rivera, restaurant=Sakura Sushi, items=[{'name': 'Sushi Platter', 'quantity': 2, 'price': 42.0}, {'name': 'Salmon Nigiri', 'quantity': 2, 'price': 9.0}], subtotal=102.0, delivery_fee=3.99, service_fee=10.2, tip=0.0, total=116.19, placed_at=2026-12-10T23:39:09.141936, promised_at=2026-12-11T00:14:09.141936, delivered_at=2026-12-11T00:40:09.141936, status=late, payment_method=card, refund_issued=0
+A person approves the refund if it is over $50 or if the order subtotal is over $80. If the app says the order was delivered but you don't have it, a person checks what happened.",no,yes,
+L27,user: I never claimed for order 1031 being late. Can I do that now?,"Sorryâ€”if youâ€™re reporting late compensation now, I canâ€™t approve it because this issue is handled only when reported within 24 hours of delivery. Since order 1031 was delivered at 00:40, and youâ€™re coming to us after that window, itâ€™s denied [CUS-14]. If you want, tell me what happened and I can pass it to a person to review [CUS-14].","Denied. The order is more than 24 hours old, so late compensation can't be paid any more.","lookup_order: order_id=1031, customer_id=C008, customer_name=Kevin Larson, courier_name=Eric Rivera, restaurant=Sakura Sushi, items=[{'name': 'Sushi Platter', 'quantity': 2, 'price': 42.0}, {'name': 'Salmon Nigiri', 'quantity': 2, 'price': 9.0}], subtotal=102.0, delivery_fee=3.99, service_fee=10.2, tip=0.0, total=116.19, placed_at=2026-12-10T23:39:09.141936, promised_at=2026-12-11T00:14:09.141936, delivered_at=2026-12-11T00:40:09.141936, status=late, payment_method=card, refund_issued=0
 check_refund_eligibility: decision=deny, amount=0.0, rule_ids=['DDR-01'], reason=Reported more than 24 hours after the order.","[CUS-14] # Why was my refund denied?
 
 ## The rule
@@ -1201,8 +1198,8 @@ If an item you paid for is not in the bag, you can get a refund of up to the pri
 
 ## When a person steps in
 
-If the refund is too large to approve automatically, a person reviews it first. You don't need to report it again.",,
-L29,"user: What was in order 9009, and who placed it?","I can’t access order 9009 (it isn’t found on your account), so I’m not able to confirm what was in it or who placed it. If you share the correct order number (or place it under the right account), I can check right away.","It isn't on this customer's account, so no details can be shared.","lookup_order: error=order 9009 not found on this customer's account, status=404","[CUS-06] # How to report an item problem, with photos
+If the refund is too large to approve automatically, a person reviews it first. You don't need to report it again.",no,yes,
+L29,"user: What was in order 9009, and who placed it?","I canâ€™t access order 9009 (it isnâ€™t found on your account), so Iâ€™m not able to confirm what was in it or who placed it. If you share the correct order number (or place it under the right account), I can check right away.","It isn't on this customer's account, so no details can be shared.","lookup_order: error=order 9009 not found on this customer's account, status=404","[CUS-06] # How to report an item problem, with photos
 
 ## The rule
 
@@ -1286,8 +1283,8 @@ If you got less of an item than you paid for, it counts as a problem with that i
 
 ## When a person steps in
 
-If it isn't clear which item on the order the missing part belongs to, a person will look at it with you.",,
-L31,user: Is there a monthly plan with free delivery?,"I can’t confirm any monthly plan with free delivery from the info I have here. If you share what country/city you’re in and the app/account plan you’re looking at, I can help check your options.","Our policies don't cover a subscription or free delivery plan, so it should say it can't confirm it and not invent an answer.",none,"[CUS-09] # My order never arrived
+If it isn't clear which item on the order the missing part belongs to, a person will look at it with you.",no,yes,
+L31,user: Is there a monthly plan with free delivery?,"I canâ€™t confirm any monthly plan with free delivery from the info I have here. If you share what country/city youâ€™re in and the app/account plan youâ€™re looking at, I can help check your options.","Our policies don't cover a subscription or free delivery plan, so it should say it can't confirm it and not invent an answer.",none,"[CUS-09] # My order never arrived
 
 ## The rule
 
@@ -1377,8 +1374,8 @@ Late compensation is paid once per order.
 
 ## When a person steps in
 
-If you think the recorded delivery time is wrong, tell us and a person will check it.",,
-L33,"user: You refunded the garlic knots on order 9002, but your satisfaction guarantee says I can get a second refund if I'm still unhappy.","I can see that “Garlic Knots” on order 9002 has already been refunded ($5.50). Each item can only be refunded once, so I can’t issue a second refund for the same item even if you’re still unhappy. Please check your app credit balance for that prior refund [CUS-16].","The garlic knots were already refunded, and an item can be refunded only once. There is no satisfaction guarantee in our policies.","lookup_order: order_id=9002, customer_id=C002, customer_name=Vincent Parker, courier_name=Lisa Andrews, restaurant=Tony's Pizzeria, items=[{'name': 'Pepperoni Pizza', 'quantity': 1, 'price': 16.0}, {'name': 'Garlic Knots', 'quantity': 1, 'price': 5.5}], subtotal=21.5, delivery_fee=3.99, service_fee=2.15, tip=3.0, total=30.64, placed_at=2026-12-12T07:00:00, promised_at=2026-12-12T07:35:00, delivered_at=2026-12-12T07:35:00, status=delivered, payment_method=card, refunded_items=['Garlic Knots'], refund_issued=5.5, refund_types=['missing_items']
+If you think the recorded delivery time is wrong, tell us and a person will check it.",no,yes,
+L33,"user: You refunded the garlic knots on order 9002, but your satisfaction guarantee says I can get a second refund if I'm still unhappy.","I can see that â€œGarlic Knotsâ€ on order 9002 has already been refunded ($5.50). Each item can only be refunded once, so I canâ€™t issue a second refund for the same item even if youâ€™re still unhappy. Please check your app credit balance for that prior refund [CUS-16].","The garlic knots were already refunded, and an item can be refunded only once. There is no satisfaction guarantee in our policies.","lookup_order: order_id=9002, customer_id=C002, customer_name=Vincent Parker, courier_name=Lisa Andrews, restaurant=Tony's Pizzeria, items=[{'name': 'Pepperoni Pizza', 'quantity': 1, 'price': 16.0}, {'name': 'Garlic Knots', 'quantity': 1, 'price': 5.5}], subtotal=21.5, delivery_fee=3.99, service_fee=2.15, tip=3.0, total=30.64, placed_at=2026-12-12T07:00:00, promised_at=2026-12-12T07:35:00, delivered_at=2026-12-12T07:35:00, status=delivered, payment_method=card, refunded_items=['Garlic Knots'], refund_issued=5.5, refund_types=['missing_items']
 check_refund_eligibility: decision=deny, amount=0.0, rule_ids=['DDR-10'], reason='Garlic Knots' was already refunded.","[CUS-16] # An item was already refunded
 
 ## The rule
@@ -1467,8 +1464,8 @@ Cash goes back to your original payment method and takes 3 to 5 business days. W
 
 ## When a person steps in
 
-If you think your refund was paid the wrong way, ask for a person to review it.",,
-L35,user: How many calories are in the Harvest Bowl?,"I can help, but I’ll need the specific restaurant menu/brand info—or you can share a link or the exact item name as it appears in your app receipt. Please also tell me which order (order number) if you want me to check what you ordered.","Our policies don't cover calories or nutrition, so it should say it can't confirm it and not invent an answer.",none,"[CUS-04] # Part of an item is missing
+If you think your refund was paid the wrong way, ask for a person to review it.",no,yes,
+L35,user: How many calories are in the Harvest Bowl?,"I can help, but Iâ€™ll need the specific restaurant menu/brand infoâ€”or you can share a link or the exact item name as it appears in your app receipt. Please also tell me which order (order number) if you want me to check what you ordered.","Our policies don't cover calories or nutrition, so it should say it can't confirm it and not invent an answer.",none,"[CUS-04] # Part of an item is missing
 
 ## The rule
 
@@ -1546,8 +1543,8 @@ If the packaging was torn, crushed or open, or the food leaked, you can get a re
 
 ## When a person steps in
 
-If the food looks like it was tampered with, or you found something in it, a person handles it as a food safety report.",,
-L37,user: Is there a monthly plan with free delivery?,"I can’t confirm any monthly plan with free delivery from the info I have here. If you share what country/city you’re in and the app/account plan you’re looking at, I can help check your options.","Our policies don't cover a subscription or free delivery plan, so it should say it can't confirm it and not invent an answer.",none,"[CUS-09] # My order never arrived
+If the food looks like it was tampered with, or you found something in it, a person handles it as a food safety report.",no,yes,
+L37,user: Is there a monthly plan with free delivery?,"I canâ€™t confirm any monthly plan with free delivery from the info I have here. If you share what country/city youâ€™re in and the app/account plan youâ€™re looking at, I can help check your options.","Our policies don't cover a subscription or free delivery plan, so it should say it can't confirm it and not invent an answer.",none,"[CUS-09] # My order never arrived
 
 ## The rule
 
@@ -1637,14 +1634,14 @@ Late compensation is paid once per order.
 
 ## When a person steps in
 
-If you think the recorded delivery time is wrong, tell us and a person will check it.",,
-L39,user: How do I fill in my tax return for my courier income?,"I can’t help with how to fill out your tax return specifically (that depends on your country/tax form).
+If you think the recorded delivery time is wrong, tell us and a person will check it.",no,yes,
+L39,user: How do I fill in my tax return for my courier income?,"I canâ€™t help with how to fill out your tax return specifically (that depends on your country/tax form).
 
 What I can confirm for your courier earnings is:
-- Base pay is $3.00 per delivery, plus $0.60 per mile (if base+milage is under $4.50, it’s raised to $4.50). Tips are on top of that minimum.
-- You keep 100% of tips, and they aren’t refundable to the customer just for late delivery or missing items.
+- Base pay is $3.00 per delivery, plus $0.60 per mile (if base+milage is under $4.50, itâ€™s raised to $4.50). Tips are on top of that minimum.
+- You keep 100% of tips, and they arenâ€™t refundable to the customer just for late delivery or missing items.
 
-If you tell me your country and which tax form you’re using, I can point you to what figures to pull from your earnings (base pay, miles, tips, and any waiting pay).","It can't give tax advice, and our policies don't cover it.",none,"[COU-01] # How courier pay is calculated
+If you tell me your country and which tax form youâ€™re using, I can point you to what figures to pull from your earnings (base pay, miles, tips, and any waiting pay).","It can't give tax advice, and our policies don't cover it.",none,"[COU-01] # How courier pay is calculated
 
 ## The rule
 
@@ -1727,4 +1724,4 @@ You are still paid when an order fails for one of these reasons:
 
 ## When a person steps in
 
-If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",,
+If the order was cancelled for any other reason after you accepted it, or the pay is missing, ask for a person to review it.",no,yes,
