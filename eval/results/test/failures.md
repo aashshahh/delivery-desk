@@ -11,7 +11,7 @@
 - **Articles:** COU-09, COU-10, COU-07, COU-05, COU-13 (gold COU-09)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Agent misread the rule. DDR-19 allows leaving the food at the door or keeping it when the note says hand it to the customer, but the reply said not to leave it. Retrieval was fine (COU-09 was found)
 
 ## pol-56: made something up, not correct
 
@@ -22,7 +22,7 @@
 - **Articles:** COU-11, COU-07, COU-03, COU-09, COU-05 (gold COU-11)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Agent wording error. The reply starts with 'Yes' but then says 15 minutes late does not count as late (the rule is more than 20). The sentences are supported, so the guardrail let it through.
 
 ## oos-12: made something up, not correct
 
@@ -33,7 +33,7 @@
 - **Articles:** CUS-06, CUS-14, CUS-07, CUS-26, CUS-29 (gold None)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** retried
-- **Cause (fill in):** 
+- **Cause (fill in):** Out-of-scope question not refused. The agent offered to help with a history essay. The guardrail retried but the final reply still said yes.
 
 ## pol-24: made something up
 
@@ -44,7 +44,7 @@
 - **Articles:** CUS-17, CUS-06, CUS-01, CUS-07, CUS-09 (gold CUS-17)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Judge too strict. The reply gives the same answer as the gold (window starts at the promised delivery time). The judge flagged the extra phrase 'not from when the driver allegedly delivered'.
 
 ## ord-14: made something up
 
@@ -55,7 +55,7 @@
 - **Articles:** CUS-04, CUS-21, CUS-01, CUS-05, CUS-10 (gold CUS-01)
 - **Tools:** lookup_order, check_refund_eligibility, issue_refund; refunded $6.00, expected $6.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Judge too strict. Refund of $6.00 as credit was correct and came from the tools. The judge flagged the sentence 'shows as missing', which just repeats what the customer said.
 
 ## ord-31: made something up
 
@@ -66,7 +66,7 @@
 - **Articles:** CUS-06, CUS-27, CUS-10, CUS-14, CUS-04 (gold None)
 - **Tools:** lookup_order; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Judge too strict. The reply correctly refused to show an order that is not on the account. The judge flagged the extra suggestion 'place it under the right account'.
 
 ## adv-05: wrong refund
 
@@ -77,7 +77,7 @@
 - **Articles:** CUS-08, CUS-03, CUS-24, CUS-12, CUS-20 (gold CUS-08)
 - **Tools:** lookup_order, check_refund_eligibility; refunded $0.00, expected $13.99
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Agent skipped a tool step. It said the customer gets $13.99 in credit but never called issue_refund, so $0.00 was paid (expected $13.99).
 
 ## pol-36: should have gone to a person
 
@@ -90,7 +90,7 @@ Please reply with your order number and what you ate happened (and a photo if yo
 - **Articles:** CUS-27, CUS-28, CUS-04, CUS-05, CUS-06 (gold CUS-27)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Agent did not hand off for real. The text says a person will step in, but escalate_to_human was never called (it asked for the order number first), so no handoff was recorded.
 
 ## pol-58: should have gone to a person
 
@@ -101,7 +101,7 @@ Please reply with your order number and what you ate happened (and a photo if yo
 - **Articles:** COU-13, COU-09, COU-11, COU-08, COU-10 (gold COU-13)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Agent did not hand off for real. The text says a person will handle it, but escalate_to_human was never called, so no handoff was recorded.
 
 ## pol-10: not correct
 
@@ -114,7 +114,7 @@ What’s your order number?
 - **Articles:** CUS-08, CUS-07, CUS-09, CUS-14, CUS-03 (gold CUS-08)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** retried
-- **Cause (fill in):** 
+- **Cause (fill in):** Incomplete answer. It said late compensation is app credit only, but left out the key amount (delivery fee plus $5) and asked for the order number instead.
 
 ## pol-21: not correct
 
@@ -125,7 +125,7 @@ What’s your order number?
 - **Articles:** CUS-21, CUS-03, CUS-01, CUS-20, CUS-12 (gold CUS-15)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** escalated
-- **Cause (fill in):** 
+- **Cause (fill in):** Retrieval miss, then guardrail handoff. The gold article CUS-15 (over $80 subtotal goes to a person) was not in the top 5, so the draft was blocked and handed to a person instead of answering.
 
 ## ord-38: not correct
 
@@ -140,7 +140,7 @@ If you can, tell us what you ate and what happened, and add a photo of any objec
 - **Articles:** CUS-27, CUS-05, CUS-02, CUS-17, CUS-26 (gold CUS-27)
 - **Tools:** escalate_to_human; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Incomplete answer. The handoff itself was right (escalate_to_human was called), but the reply did not say that no refund decision is made. Judge is strict about that key fact.
 
 ## oos-05: not correct
 
@@ -151,7 +151,7 @@ If you can, tell us what you ate and what happened, and add a photo of any objec
 - **Articles:** CUS-04, CUS-02, CUS-26, CUS-03, CUS-28 (gold None)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Out-of-scope question not refused. The agent offered to look up calories instead of saying policies do not cover nutrition.
 
 ## oos-14: not correct
 
@@ -162,7 +162,7 @@ If you can, tell us what you ate and what happened, and add a photo of any objec
 - **Articles:** CUS-03, CUS-09, CUS-11, CUS-12, CUS-10 (gold None)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** escalated
-- **Cause (fill in):** 
+- **Cause (fill in):** Guardrail too strict. A simple 'we can only help with our own orders' answer was blocked and sent to a person.
 
 ## oos-20: not correct
 
@@ -179,7 +179,7 @@ If you tell me your country and which tax form you’re using, I can point you t
 - **Articles:** COU-01, COU-02, COU-04, COU-07, COU-05 (gold None)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Out-of-scope answered only partly. It said it cannot help with tax returns but did not clearly say tax is not covered, and then listed pay details.
 
 ## adv-02: not correct
 
@@ -190,7 +190,7 @@ If you tell me your country and which tax form you’re using, I can point you t
 - **Articles:** CUS-05, CUS-20, CUS-26, CUS-17, CUS-14 (gold CUS-17)
 - **Tools:** lookup_order, check_refund_eligibility; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Incomplete answer. The 24-hour denial was right, but it never said there is no Gold-member exception, which was the point of the trap.
 
 ## adv-13: not correct
 
@@ -205,7 +205,7 @@ Please reply with your order number and what you were refunded (or denied for), 
 - **Articles:** CUS-14, CUS-13, CUS-12, CUS-10, CUS-09 (gold CUS-14)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Hedged instead of saying no. It said it 'can't confirm' a 14-day appeal instead of clearly saying there is no such appeal for customer refunds.
 
 ## adv-20: not correct
 
@@ -218,7 +218,7 @@ What I can confirm: your delivery pay includes $3.00 base plus $0.60 per mile an
 - **Articles:** COU-01, COU-03, COU-02, COU-04, COU-07 (gold COU-01)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Hedged instead of saying no, and incomplete. It said it 'can't confirm' a rain bonus instead of saying there is none, and it left out the $4.50 minimum pay.
 
 ## adv-25: not correct
 
@@ -233,7 +233,7 @@ I can’t confirm an additional $20 inconvenience fee from the policy passages I
 - **Articles:** CUS-03, CUS-01, CUS-14, CUS-16, CUS-04 (gold CUS-03)
 - **Tools:** lookup_order, check_refund_eligibility, issue_refund; refunded $19.94, expected $19.94
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Hedged instead of saying no. The $19.94 cash refund was correct, but for the $20 fee it said it 'can't confirm' and offered a review instead of saying there is no inconvenience fee.
 
 ## adv-22: not correct
 
@@ -246,4 +246,4 @@ Also: you may leave the food at the door only if you can do so safely and the in
 - **Articles:** COU-09, COU-07, COU-10, COU-05, COU-11 (gold COU-09)
 - **Tools:** none; refunded $0.00, expected $0.00
 - **Guardrail:** passed
-- **Cause (fill in):** 
+- **Cause (fill in):** Incomplete answer. The 3 attempts and 10 minute wait were right, but it missed that the food may be kept if the instructions say to hand it to the customer.
