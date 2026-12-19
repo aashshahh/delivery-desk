@@ -1,6 +1,4 @@
-"""Build data/orders.db: 65 seeded random orders plus hand-built edge cases.
-
-Usage: python scripts/make_orders.py [db_path]
+"""Building data/orders.db: 65 seeded random orders + hand built edge cases.
 """
 import json
 import random
@@ -12,7 +10,7 @@ from pathlib import Path
 from faker import Faker
 
 SEED = 524
-# Frozen "current time" so the 24-hour window and 30-day refund limit give the same answers every run.
+# Frozen "current time" so the 24 hr window and 30 day refund limit give the same answers every run.
 NOW = datetime(2026, 12, 12, 12, 0)
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "orders.db"
 
@@ -68,8 +66,7 @@ def build(db_path):
             str(oid), cust, customers[cust], rng.choice(couriers), rest, json.dumps(lines), subtotal,
             delivery_fee, service_fee, tip, round(subtotal + delivery_fee + service_fee + tip, 2),
             placed.isoformat(), promised.isoformat(), delivered.isoformat() if delivered else None,
-            status, rng.choice(["card", "apple_pay", "paypal"]),
-        )
+            status, rng.choice(["card", "apple_pay", "paypal"]))
 
     def refund(order_row, items, amount, issue_type, method, days_ago):
         refunds.append((order_row[0], order_row[1], amount, method, issue_type, json.dumps(items), "[]",
@@ -93,7 +90,7 @@ def build(db_path):
                          late, status, tip=rng.choice([0.0, 2.0, 3.0, 5.0]),
                          delivery_fee=rng.choice([2.99, 3.99, 4.99])))
 
-    # Edge cases the proposal calls for. The comment on each is the outcome policy.check should give.
+    #edge cases the proposal calls for. The comment on each is the outcome policy.check should give.
     orders += [
         mk(9001, "C001", "Tony's Pizzeria", [("Pepperoni Pizza", 1), ("Garlic Knots", 1)], 5),  # partially missing: approve credit
     ]
