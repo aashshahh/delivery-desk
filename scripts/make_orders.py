@@ -1,5 +1,4 @@
-"""Building data/orders.db: 65 seeded random orders + hand built edge cases.
-"""
+"""Building data/orders.db: 65 seeded random orders + hand built edge cases"""
 import json
 import random
 import sqlite3
