@@ -94,7 +94,7 @@ tests/          375 tests, no API key needed
 docs/           project report, developer reference, images
 ```
 
-Module contracts, environment variables and every eval command are in [`docs/DEVELOPER.md`](docs/DEVELOPER.md).
+Module contracts, environment variables and every eval command are in [`docs/developer.md`](docs/developer.md).
 
 ## Technical details
 
