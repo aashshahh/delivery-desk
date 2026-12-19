@@ -16,7 +16,7 @@
 
 <p align="center"><a href="docs/project_report.md">Project report</a> · <a href="eval/README.md">How we evaluated</a></p>
 
-**Team project** (FE 524, Stevens Institute of Technology, Dec 2026) with Apurva, Eden and Sanat.
+**Team project** (FE 524, Stevens Institute of Technology, Dec 2026)
 
 ## Results
 
@@ -111,12 +111,6 @@ Module contracts, environment variables and every eval command are in [`docs/dev
 - In round 1 the number check blocked correct sums and the agent looked up an order literally called "None". Both were found by reading answers, not from the metrics, and fixed before round 2.
 - The agent still sometimes agrees to out-of-scope requests, and it missed 2 of the 5 cases that needed a person.
 
-## What I'd do next
-
-- Finish the hand-label check of the scoring judge and report agreement.
-- Fix the two open weak spots: out-of-scope requests and missed handoffs.
-- Run setup D (both layers on an open model, `qwen2.5:7b` via Ollama); the code path exists but there are no results yet.
-- A larger held-out set, so the A-vs-C gap can be tested rather than just observed.
 
 ## Contact
 
